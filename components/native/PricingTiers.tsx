@@ -1,0 +1,82 @@
+"use client";
+
+import { useState } from "react";
+import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
+import { renderInline } from "../site/Sections";
+
+type Props = { language?: string; freeCtaLabel?: string; freeCtaHref?: string };
+
+// The billing toggle opens on the yearly view: that is the pricing contract's
+// price_display.default_billing. The contract prices the member plan at
+// 12 元/月 and the annual plan at 8× monthly = 96 元/年 (≈8 元/月, −33%), so
+// the yearly view's big figure is the 8 元/月 equivalent with the 12 元/月
+// monthly price struck beside it and the 96 元 yearly total in the note.
+// Every line in a tier card is left-aligned (one alignment per component).
+export default function PricingTiers({ language = "zh", freeCtaLabel, freeCtaHref = "/practice/aws-saa/" }: Props) {
+  const t = uiStringsFor(language);
+  const [annual, setAnnual] = useState(true);
+  const freeCta = freeCtaLabel || t.planFreeCta;
+  return (
+    <div className="tiers-wrap">
+      <div className="billing-toggle" role="group" aria-label={t.billingLabel}>
+        <button type="button" className="toggle-btn" aria-pressed={!annual} onClick={() => setAnnual(false)}>
+          {t.billingMonthly}
+        </button>
+        <button type="button" className="toggle-btn" aria-pressed={annual} onClick={() => setAnnual(true)}>
+          {t.billingAnnual}
+        </button>
+      </div>
+      <div className="tiers">
+        <article className="tier">
+          <h3 className="tier-name">{t.planFree}</h3>
+          <p className="price-row">
+            <span className="price-big">0<span className="price-unit">元</span></span>
+            <span className="price-note">{t.planFreeNote}</span>
+          </p>
+          <ul className="tier-list">
+            <li>{t.tierFree1}</li>
+            <li>{t.tierFree2}</li>
+            <li>{t.tierFree3}</li>
+          </ul>
+          <a className="btn-primary tier-cta" href={freeCtaHref}>{renderInline(freeCta)}</a>
+        </article>
+        <article className="tier is-recommended">
+          <p className="tier-tag">{t.recommendTag}</p>
+          <h3 className="tier-name">{t.planVip}</h3>
+          <p className="price-row">
+            {annual ? (
+              <>
+                <span className="price-big">
+                  8<span className="price-unit">元/月</span>
+                </span>
+                {/* 免费首发、未售出：不做划线价（划线价需真实卖过的证据），
+                    12 元/月作为合同月付价以普通次级文字出现。 */}
+                <span className="price-later">月付 12 元/月</span>
+              </>
+            ) : (
+              <span className="price-big">
+                12<span className="price-unit">元/月</span>
+              </span>
+            )}
+          </p>
+          <p className="price-note">
+            {annual
+              ? `${formatMessage(t.monthlyEquivalent, { price: "8 元" })}，${formatMessage(t.savePct, { pct: 33 })}，${formatMessage(t.billedYearly, { price: "96 元" })}`
+              : t.monthlyNoLock}
+          </p>
+          <ul className="tier-list">
+            <li>{t.tierVip1}</li>
+            <li>{t.tierVip2}</li>
+            <li>{t.tierVip3}</li>
+            <li>{t.tierVip4}</li>
+            <li>{t.tierVip5}</li>
+          </ul>
+          <p className="price-note coming-soon">
+            <span className="soon-chip" aria-disabled="true">{t.planComingSoon}</span>
+            {t.comingSoonNote}
+          </p>
+        </article>
+      </div>
+    </div>
+  );
+}

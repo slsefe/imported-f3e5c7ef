@@ -1,0 +1,85 @@
+name = "shipsite-site-prj-ce10d7b8d8fdcf37b73635bb-imp"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+# 学习记录留言的存储（worker.mjs 的 env.DB）。env.preview / env.production 各自
+# 用下面的同名绑定覆盖为环境自己的库；这条顶层的绑定让不带 --env 的本地运行
+# （wrangler dev、检查器的样例运行）也拿到可用的数据库，而不是 503 db_unavailable。
+[[d1_databases]]
+binding = "DB"
+database_name = "site-81313ed4-db-prod"
+database_id = "267797a7-5915-4c9e-b34b-9f410c65d79b"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-ce10d7b8d8fdcf37b73635bb-imp.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[env.preview]
+name = "shipsite-site-prj-ce10d7b8d8fdcf37b73635bb-imp-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-ce10d7b8d8fdcf37b73635bb-imp.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+
+[env.production]
+name = "shipsite-site-prj-ce10d7b8d8fdcf37b73635bb-imp"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-ce10d7b8d8fdcf37b73635bb-imp.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+# The site's own D1 databases: contact messages and site events. One
+# database per environment, so QA's test rows never reach visitor data.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "site-81313ed4-db-preview"
+database_id = "a1bc8c68-e302-44c5-b840-5209ebabb92e"
+migrations_dir = "migrations"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "site-81313ed4-db-prod"
+database_id = "267797a7-5915-4c9e-b34b-9f410c65d79b"
+migrations_dir = "migrations"

@@ -1,0 +1,24 @@
+{
+  "available": [
+    "/images/account-two-devices.jpg",
+    "/images/calendar-progress.jpg",
+    "/images/checklist-notebook.jpg",
+    "/images/contact-letter.jpg",
+    "/images/desk-study-planner.jpg",
+    "/images/hero-night-code.jpg",
+    "/images/login-devices.jpg",
+    "/images/pricing-desk.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/mode-sequence.svg",
+    "/images/entities/mode-random.svg",
+    "/images/entities/mode-domain.svg",
+    "/images/entities/mode-wrong.svg",
+    "/images/entities/saa-exam-format.svg",
+    "/images/entities/saa-question-types.svg",
+    "/images/entities/saa-exam-cost.svg",
+    "/images/entities/saa-exam-languages.svg",
+    "/images/entities/saa-target-candidate.svg",
+    "/images/entities/json.svg"
+  ],
+  "missing": []
+}

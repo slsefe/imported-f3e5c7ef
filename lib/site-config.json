@@ -1,0 +1,1769 @@
+{
+  "title": "刷题呀 - AWS SAA 认证考试免费在线刷题",
+  "description": "免费免登录刷 AWS SAA-C03 题库：单选多选逐题作答、中文解析、错题自动标记、收藏与刷题进度保存在本地浏览器，学习记录随时导出。",
+  "brandName": "刷题呀",
+  "domain": "imported-f3e5c7ef.shipsite-preview.dev",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "刷题呀：AWS SAA 认证免费刷题打卡",
+      "description": "刷题呀提供 AWS SAA-C03 认证考试免费刷题打卡：单选多选逐题作答，提交即判定对错并给出中英文解析，错题本、收藏与刷题进度存在你自己的浏览器里，免登录，打开就能刷。会员功能即将开放。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "首页",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "66a757f0cd3581b2a32ad3ab26172e4da7eca3f4674b327baed80c6d76f10086",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:1c3ae87a91c3548e6521c65d71be0badd69a16d5f53699c37807c38c4e0ef9d3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/practice/aws-saa/",
+      "contentKey": "practice-aws-saa",
+      "title": "AWS SAA-C03 刷题练习 - 刷题呀",
+      "description": "刷题呀提供 AWS SAA-C03 刷题练习：单选与多选逐题作答，中文或英文解析，错题自动标记，进度保存在本地，免登录免费可用。会员功能即将开放。",
+      "index": true,
+      "canonical": "/practice/aws-saa/",
+      "navLabel": "刷题练习",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/practice/aws-saa/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d3b4f81e2fdae5bd8252352336a94dd3ad760834e377368a3090d0018d3f2d47",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e8ffe5652311733f8e0e45136928a5d0be12523a6d0579c76a946a5db6444f2a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "刷题打卡工具 价格 - 刷题呀",
+      "description": "刷题呀目前免登录即可使用全部题库。会员计划（多设备同步、学习记录导出）开放购买后，本页第一时间更新价格与权益。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "价格",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "945dcc0d31a2c66322c8cac21ed64994b0de4ff47caca8059264052da027bc61",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:cd5a11b482983930200c27d4d3ed7b2cdedeb358f28f2ab872a9ae547ee59fc9",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系刷题呀 - 刷题呀",
+      "description": "向刷题呀反馈题目纠错、建议新增题库或会员问题：通过本页表单留言，写明考试、题目和你的预期，我们会逐条查看。",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "联系我们",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ba82730f7327926b740eda4c6a1f9f4aa7efcf5991915420a105252610089a0a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9debd0d552457d63813d74b88f42dce47af6e93f718f0bc80cda7627ee24b87d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "刷题呀隐私政策 - 刷题呀",
+      "description": "刷题呀不设注册账号：你的作答记录、错题本、收藏与刷题进度保存在你自己的浏览器本地，不上传到服务器。",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9fcef5c81ac136efec669d10380192c896670f4631b0bdc6d1619984e87a32ed",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7f0602a21b98e78f58f5dd74a795e9918cc7fbbb1f0a7d348334270504736d8d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "刷题呀使用条款 - 刷题呀",
+      "description": "使用刷题呀即表示接受本条款：服务按现状免费提供，题目仅供备考学习参考，本站与 Amazon Web Services 无隶属关系。",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "使用条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c03b747495e5f029fb12f6cc6338f5704f82fa9ecf395f60acdb1cf2bd5f77c5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e33cd98d11e7f530e7ecda214f0c4e51e0f916ffb01ddea79a374ff7ea14f998",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie 与本地存储说明 - 刷题呀",
+      "description": "刷题呀把你的作答记录、错题本、收藏与进度统计保存在浏览器本地存储，不上传服务器。这里说明存了什么、怎么清除与导出。",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie 说明",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4fd2cb295f90eb7b49c81a66e838c5c2d5ee452e0a3a440b0a64eebccaf9994e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:bca28be7f34cd6244491865c2fdfbea4e3f42a275cccd53a27775c55a7e4b2d9",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    }
+  ],
+  "nav": [
+    {
+      "label": "首页",
+      "href": "/"
+    },
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    },
+    {
+      "label": "刷题练习",
+      "href": "/practice/aws-saa/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#0c1420",
+    "surface": "#152232",
+    "text": "#e9f0f7",
+    "accent": "#f5b84a",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "答题卡工作台：每页一个全宽工具卡做主角，其下才是说明与场景；12 栏栅格、1200px 容器",
+    "navigationModel": "页头左侧涂格印记＋站名，链接组紧挨右置；页间经页头与页脚移动，工具页与首页共用同一练习卡",
+    "heroComposition": "墨蓝底上超重黑体站名左置一句导语，右下角小字考试元数据，中央全宽答题卡练习卡",
+    "radiusFamily": "卡片 12px、控件 8px、判定章 4px，同族递减",
+    "buttonGeometry": "主按钮高 44px、实心琥珀、8px 圆角、无渐变无阴影，按下加深；次按钮同尺寸描边；未就绪同形降对比",
+    "surfaceTreatment": "面板是比底色亮一步的墨蓝卡，静止无阴影；只有真漂浮物（菜单、对话框）用阴影",
+    "backgroundTexture": "无纹理，纯墨蓝纸面，靠琥珀涂格与判定章给色",
+    "dataDisplay": "进度用涂格进度环与胶囊计数；题库章节权重用横向涂格条；权益对照用表格，手机转行卡",
+    "iconLanguage": "不画装饰图标：状态用「涂格」小方块（对=涂满绿格、错=叉格、收藏=琥珀格）与文字标签",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "判定章原地落下：150ms ease-out，透明度加 4px 位移",
+      "选项气泡涂满：选中即琥珀填充，120ms",
+      "进度环数字滚动：完成题数变化时 200ms 数字更新，reduced-motion 直接呈现终值"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0c1420",
+      "surface": "#152232",
+      "text": "#e9f0f7",
+      "accent": "#f5b84a",
+      "secondary": "#46c08a",
+      "gradient": {
+        "angle": 195,
+        "from": "#282825",
+        "to": "#52452d"
+      },
+      "font": "'Noto Sans SC',system-ui,sans-serif",
+      "headingFont": "'Noto Sans SC',system-ui,sans-serif"
+    },
+    "variantDefaults": {
+      "tool": "答题卡式练习卡：卡顶一行模式/章节/语言选择，题干与选项气泡居中，提交后判定条与解析原地展开；空态显示抽题说明与主按钮，",
+      "hero": "超重黑体站名左置，一句导语，右下角小字考试元数据，无英雄图挡工具"
+    },
+    "aestheticDirection": "答题卡夜读",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.3
+      },
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "免登录，打开就刷",
+      "lede": "免费刷 AWS SAA-C03 题库：逐题即时判定，中英解析，错题与进度存在你自己的浏览器。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "超重黑体站名左置，右下角小字考试元数据",
+              "emphasis": "lead",
+              "span": 8
+            },
+            {
+              "type": "statusStrip",
+              "variant": "常驻进度胶囊：已完成 N、错题数、连续天数，本地实时",
+              "source": "tool",
+              "span": 4,
+              "sticky": true,
+              "collapse": "stack"
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "variant": "答题卡式练习卡：模式与章节选择在卡顶一行，题干与选项气泡居中，提交后判定条与解析原地展开",
+          "capability": "saa-practice"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "how-it-works",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "variant": "窄幅工作场景照，暖色一帧压住暗版面",
+              "source": "how-it-works",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "gallery",
+          "variant": "两帧备考日常窄幅横排",
+          "source": "how-it-works"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead",
+                "span": 8
+              },
+              {
+                "type": "statusStrip",
+                "source": "tool",
+                "span": 4,
+                "sticky": true,
+                "collapse": "stack"
+              }
+            ]
+          },
+          {
+            "type": "tool",
+            "capability": "saa-practice"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "source": "how-it-works",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "gallery",
+            "source": "how-it-works"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/practice/aws-saa/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "source": "exam-overview",
+                "emphasis": "lead",
+                "span": 7
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "exam-domains"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tool",
+            "variant": "与首页同一张答题卡练习卡，预置按章节抽题与本章进度",
+            "source": "how-to-practice",
+            "capability": "saa-practice"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "progress-and-local",
+                "span": 6
+              },
+              {
+                "type": "media",
+                "source": "exam-overview",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "bilingual"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "短标题加一句免费说明",
+            "source": "plans"
+          },
+          {
+            "type": "cards",
+            "variant": "两至三张套餐卡并排：免费可用卡在首，会员卡标注即将开放",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "权益对照表",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "form",
+                "source": "what-to-write",
+                "span": 7,
+                "capability": "contact-message",
+                "children": [
+                  {
+                    "type": "input",
+                    "label": "你的邮箱",
+                    "name": "email",
+                    "required": true,
+                    "inputType": "email"
+                  },
+                  {
+                    "type": "textarea",
+                    "label": "想说的话",
+                    "name": "message",
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "how-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "how-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cant-do"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "expect-reply"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-collect"
+          },
+          {
+            "type": "prose",
+            "source": "local-storage"
+          },
+          {
+            "type": "prose",
+            "source": "server-data"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "service"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "prose",
+            "source": "content"
+          },
+          {
+            "type": "prose",
+            "source": "accounts-payment"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-stored"
+          },
+          {
+            "type": "prose",
+            "source": "clear-and-export"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "monetization": {
+    "contract_version": "monetization/1.2",
+    "monetization_model": "paid_product",
+    "decision": {
+      "buyer": "中国大陆求职期程序员本人，为换机不丢进度、多设备一致与面试倒排冲刺付费",
+      "value_metric": "按账户订阅（云同步设备数与冲刺计划、导出权益）",
+      "evidence_refs": [
+        "ev_107",
+        "ev_123",
+        "简报 commercial_system",
+        "简报 assumption_map as_3"
+      ]
+    },
+    "paid_fit": {
+      "verdict": "paid",
+      "job_type": "repeat_use",
+      "charging_competitors": [
+        "力扣",
+        "面试鸭"
+      ],
+      "price_anchor": "会员月付 12 元/月约为力扣 Plus 连续包月 79 元/月的 15%，刻意低于内容会员：本站卖工具服务而非题解内容，年付 96 元/年落在力扣 365 天 499 元/年（约 41 元/月）之下，以免费本地功能+低价云同步 undercut",
+      "reason": "品类已验证付费（力扣 Plus 79 元/月、面试鸭永久会员 129 元均为官方页面核实），任务是求职期每天重复的高频行为，且过程管理在头部处于收费层或缺席，免费 undercut 后付费卖云同步有真实差异化",
+      "evidence_refs": [
+        "ev_107",
+        "ev_123",
+        "ev_067",
+        "ev_118"
+      ]
+    },
+    "competitor_evidence": [
+      {
+        "name": "力扣",
+        "source_url": "https://apps.apple.com/cn/app/",
+        "observed_at": "2026-11-29",
+        "price_or_model": "Plus 连续包月 79 元/月、90 天 199 元、365 天 499 元/年（App Store 定价信息）",
+        "confidence": "verified"
+      },
+      {
+        "name": "面试鸭",
+        "source_url": "https://www.mianshiya.com/vip",
+        "observed_at": "2026-11-29",
+        "price_or_model": "永久会员限时优惠 129 元，划线价 399 元，一次买断",
+        "confidence": "verified"
+      }
+    ],
+    "cost_model": {
+      "currency": "USD",
+      "payment_platform": "waffo",
+      "assumptions": [
+        {
+          "id": "cost-1",
+          "driver": "静态托管（题单页与工具前端）",
+          "unit": "per month",
+          "unit_cost_usd": 0,
+          "source_or_estimate": "Cloudflare 免费档覆盖静态站点"
+        },
+        {
+          "id": "cost-2",
+          "driver": "域名",
+          "unit": "per month",
+          "unit_cost_usd": 0.14,
+          "source_or_estimate": "约 12 美元/年 ÷ 12（注册商常见 .com 年费，估算）"
+        },
+        {
+          "id": "cost-3",
+          "driver": "云同步后端（仅付费用户产生）",
+          "unit": "per paid user per month",
+          "unit_cost_usd": 0.02,
+          "source_or_estimate": "单用户约 50KB 进度数据 + 约 1000 次同步请求/月，Cloudflare D1/KV 免费额度内或按行读写计费均远低于此（估算，工程阶段核定）"
+        },
+        {
+          "id": "cost-4",
+          "driver": "支付费率（Waffo）",
+          "unit": "per charge",
+          "unit_cost_usd": 0,
+          "source_or_estimate": "Waffo 3.9% + 0.50 美元/笔，计入各档毛利计算"
+        }
+      ],
+      "free_tier_monthly_cost_per_user_usd": 0,
+      "anonymous_daily_cost_per_visitor_usd": 0,
+      "estimated_cost_per_active_user_usd": 0.005,
+      "estimated_monthly_operating_cost_usd": 3
+    },
+    "unit_economics": {
+      "target_gross_margin_pct": 70,
+      "rationale": "会员月付档：12 元 ≈ 1.69 美元，费 0.566（3.9%×1.69+0.50），(1.69−0.02−0.566)/1.69≈65%；年付 13.52 美元按月折 1.127，费 0.086，毛利约 91%。Waffo 每笔 0.50 美元固定费是月付档最大成本项，主推成交走年付摊薄。免费层成本≈0，无需分摊"
+    },
+    "competitor_models": [
+      {
+        "name": "力扣",
+        "source_url": "https://apps.apple.com/cn/app/",
+        "observed_at": "2026-11-29",
+        "plans": [
+          {
+            "name": "Plus 连续包月",
+            "monthly_usd": 11.13,
+            "annual_usd": null,
+            "one_time_usd": null,
+            "quota": "会员特权：题目解析、2000+ 名企面试题库等，无次数上限表述"
+          },
+          {
+            "name": "Plus 90 天",
+            "monthly_usd": 9.35,
+            "annual_usd": null,
+            "one_time_usd": 28.03,
+            "quota": "同上，90 天有效期"
+          },
+          {
+            "name": "Plus 365 天",
+            "monthly_usd": 5.77,
+            "annual_usd": 70.28,
+            "one_time_usd": null,
+            "quota": "同上，365 天有效期"
+          }
+        ],
+        "value_metric": "会员特权包（按时间长短分档）",
+        "intro_offer": null,
+        "one_time_or_lifetime": "无买断；90 天档为期内一次付清",
+        "gated": "免费可刷题，题解与专属题库受限",
+        "confidence": "verified"
+      },
+      {
+        "name": "面试鸭",
+        "source_url": "https://www.mianshiya.com/vip",
+        "observed_at": "2026-11-29",
+        "plans": [
+          {
+            "name": "永久会员",
+            "monthly_usd": null,
+            "annual_usd": null,
+            "one_time_usd": 18.17,
+            "quota": "上万道高频题与原创题解、模拟面试、会员交流群"
+          }
+        ],
+        "value_metric": "一次性买断的会员权益",
+        "intro_offer": "限时优惠 129 元（原 399 元长期定价划线）",
+        "one_time_or_lifetime": "永久会员买断制",
+        "gated": "免费用户题目与题库可见，原创题解与专属功能仅会员",
+        "confidence": "verified"
+      }
+    ],
+    "pricing_ladder": {
+      "market_shape": "两家头部各卖一到两档会员（买家同时可选的付费选项中位数 2），按时间长短分档（长期档比月付便宜四到五成），面试鸭走一口价买断；均无首月折扣与试用，均无按量计费",
+      "pieces": [
+        {
+          "piece": "free",
+          "decision": "offered",
+          "tier_ids": [
+            "free"
+          ],
+          "reason": "免费本地全功能是 undercut 头部收费层的差异点，成本近零（ev_067、ev_118）"
+        },
+        {
+          "piece": "good_tier",
+          "decision": "offered",
+          "tier_ids": [
+            "vip"
+          ],
+          "reason": "云同步 3 设备、冲刺计划、导出并作一档会员，月付 12 元低于力扣月付价，买家是两台设备以上的求职者"
+        },
+        {
+          "piece": "better_tier",
+          "decision": "omitted",
+          "tier_ids": [],
+          "reason": "买家同时可选的付费选项中位数是 2（力扣 3、面试鸭 1），冲刺与导出并入会员档而不是另设一档，避免超出中位数的选择数"
+        },
+        {
+          "piece": "annual_billing",
+          "decision": "offered",
+          "tier_ids": [
+            "vip-annual"
+          ],
+          "reason": "对齐力扣长期档更便宜的形态；年付约 8 倍月付价，省 33%，同时摊薄 Waffo 固定费"
+        },
+        {
+          "piece": "intro_offer",
+          "decision": "omitted",
+          "tier_ids": [],
+          "reason": "两家头部定价页均无首月折扣或试用（ev_107、ev_123）；免费层即试用"
+        },
+        {
+          "piece": "credit_pack",
+          "decision": "omitted",
+          "tier_ids": [],
+          "reason": "产品无按次消耗单位，订阅按账户计费；买断制对持续消耗的服务成本不成立（面试鸭买断卖的是持续更新的内容）"
+        }
+      ]
+    },
+    "tiers": [
+      {
+        "id": "free",
+        "name": "免费",
+        "billing_period": "none",
+        "price_usd": 0,
+        "buyer": "所有求职期程序员，先免费用起来",
+        "vs_neighbor": "比会员档少云端同步、冲刺计划与导出；数据只存在本机浏览器，换机或清缓存会丢",
+        "limits": {
+          "synced_devices": 0,
+          "export_per_month": 0
+        },
+        "entitlements": [
+          "全部题单浏览与逐题打卡",
+          "本地进度、连续天数、错题清单，免登录使用",
+          "数据保存在你的浏览器里"
+        ],
+        "checkout": "disabled"
+      },
+      {
+        "id": "vip",
+        "name": "会员",
+        "billing_period": "month",
+        "price_usd": 1.69,
+        "buyer": "用电脑和手机两台设备、担心换机丢进度、面试日期已定需要按日倒排的求职者",
+        "vs_neighbor": "比免费层多云端同步（3 台设备一致）、按面试日期倒排的冲刺计划与每月 20 次导出，月付 12 元",
+        "limits": {
+          "synced_devices": 3,
+          "export_per_month": 20
+        },
+        "entitlements": [
+          "全部免费功能",
+          "云端同步，最多 3 台设备进度一致",
+          "冲刺计划：填入面试日期，按日倒排剩余题量",
+          "每月 20 次进度与错题清单导出（PDF/Excel）",
+          "进度与错题清单自动备份，换机不丢"
+        ],
+        "checkout": "enabled"
+      },
+      {
+        "id": "vip-annual",
+        "name": "会员",
+        "billing_period": "year",
+        "annual_of": "vip",
+        "price_usd": 13.52,
+        "most_popular": true,
+        "limits": {
+          "synced_devices": 3,
+          "export_per_month": 20
+        },
+        "entitlements": [
+          "全部免费功能",
+          "云端同步，最多 3 台设备进度一致",
+          "冲刺计划：填入面试日期，按日倒排剩余题量",
+          "每月 20 次进度与错题清单导出（PDF/Excel）",
+          "进度与错题清单自动备份，换机不丢"
+        ],
+        "checkout": "enabled"
+      }
+    ],
+    "price_display": {
+      "default_billing": "month",
+      "headline_price": "first_payment",
+      "annual_shown_as": "per_month",
+      "use_frequency": "daily",
+      "reason": "求职是数周到数月的短周期任务，力扣定价页以连续包月为先（ev_107），月付大字即今日首付；年付档以每月折合价（8 元/月）为大字并标「按年计费 96 元、省 33%」",
+      "evidence_refs": [
+        "ev_107"
+      ]
+    },
+    "revenue_streams": [],
+    "upgrade_triggers": [
+      {
+        "id": "upgrade-1",
+        "action": "第二台设备登录且检测到本地进度时，提示云同步",
+        "target_tier": "vip"
+      },
+      {
+        "id": "upgrade-2",
+        "action": "设置中填入面试日期时，提示按日期倒排的冲刺计划",
+        "target_tier": "vip"
+      },
+      {
+        "id": "upgrade-3",
+        "action": "点击导出进度/错题清单时，提示会员含每月 20 次导出",
+        "target_tier": "vip"
+      }
+    ],
+    "implementation_requirements": [
+      {
+        "id": "mon-impl-1",
+        "surface": "checkout",
+        "requirement": "Waffo 结算按档位收取固定人民币价：会员 12 元/月、96 元/年（price_usd 为 1 美元 ≈ 7.1 元的记账换算）；月付每 30 天续扣、年付每 365 天续扣，购买按钮旁标明续费周期与取消方式",
+        "verification": "沙箱下单两种账期各一次，对账单金额与档位价一致，续费周期字段与页面文案一致"
+      },
+      {
+        "id": "mon-impl-2",
+        "surface": "entitlement",
+        "requirement": "免费层只读写本地存储，不发起任何云同步请求；云同步、冲刺计划云侧与导出接口在服务端校验订阅状态后才执行，导出文件经短时效签名链接发放",
+        "verification": "无订阅账号调用同步接口被拒并有明确错误态；有订阅账号同步成功；导出链接过期后不可取回文件"
+      },
+      {
+        "id": "mon-impl-3",
+        "surface": "pricing",
+        "requirement": "定价页展示免费与会员两档（年付为月付的年结孪生，同名），月/年切换开关，年付卡显示每月折合价与节省百分比，推荐标记在会员年付档；页面下方链接退款与取消说明页",
+        "verification": "渲染定价路由核对每档大字价格、切换开关与推荐标记"
+      },
+      {
+        "id": "mon-impl-4",
+        "surface": "upsell",
+        "requirement": "三个升级触发点（第二台设备登录、填写面试日期、点击导出）各在事件后展示会员入口，不遮挡打卡结果，免费功能不因此受限",
+        "verification": "模拟三个触发场景，逐一核对入口出现且免费路径可继续"
+      },
+      {
+        "id": "mon-impl-5",
+        "surface": "retention",
+        "requirement": "续费扣款失败走支付平台重试；取消流程先问一次原因并可展示一次挽留选项，「直接取消」同样醒目且不强制填理由",
+        "verification": "取消流程走查：可跳过原因直达取消，挽留选项只出现一次"
+      }
+    ],
+    "acceptance_checks": [
+      {
+        "id": "mon-accept-1",
+        "check": "定价页各档价格、结算金额与到账权益三者一致",
+        "evidence_required": "渲染的定价路由截图 + 沙箱订单收据逐档核对"
+      },
+      {
+        "id": "mon-accept-2",
+        "check": "免费层无任何云端请求且本地功能完整可用",
+        "evidence_required": "未登录新会话完成打卡并查看进度/错题，网络面板无同步请求"
+      },
+      {
+        "id": "mon-accept-3",
+        "check": "付费同步权益经服务端校验后生效",
+        "evidence_required": "沙箱订阅账号在第二台设备登录后进度一致，无订阅账号同一操作被拒"
+      },
+      {
+        "id": "mon-accept-4",
+        "check": "导出仅在服务端校验订阅后发放，链接短时效",
+        "evidence_required": "会员账号导出成功且链接过期后访问失败；免费账号导出入口为升级提示"
+      }
+    ],
+    "forbidden_claims": [
+      "承诺免费层速度或与付费同速",
+      "暗示与力扣、牛客、面试鸭官方合作或背书",
+      "承诺刷题命中面试原题或保证通过",
+      "任何「限时」「原价」字样（本站无真实既往售价与到期机制）",
+      "任何「无上限」表述"
+    ],
+    "metered_use": [
+      {
+        "capability": "contact-message",
+        "route": "/api/_site/contact",
+        "unit": "messages",
+        "allowance": 6,
+        "period": "per_visitor_per_rolling_utc_day",
+        "window_reset": "utc_midnight",
+        "keyed_by": "first_party_visitor_cookie:sy_vid",
+        "price_usd": 0,
+        "free": true,
+        "requires_sign_in": false,
+        "paid_uplift": false,
+        "enforcement": "server",
+        "over_limit": {
+          "status": 429,
+          "error": "quota_exceeded",
+          "message": "今天留言次数已用完，请明天再来"
+        },
+        "note": "联系表单（contact-message）是全站唯一每次调用都消耗站长后端费用的能力；免费首发阶段每位访客每滚动 UTC 日 6 条留言免费额度，超出后由服务端以友好提示拒绝，本能力无需登录、无付费加量。"
+      }
+    ]
+  },
+  "toolSpecs": [
+    {
+      "id": "saa-practice",
+      "title": "AWS SAA-C03 刷题练习",
+      "jtbd": "在所选考试（首期为 AWS SAA-C03）的题库中按顺序、随机、章节或错题范围抽题，以单选或多选逐题作答，提交后即时判定对错并展示中文或英文解析，把作答记录、错题标记、收藏与刷题进度保存在访客浏览器本地，并支持把学习记录导出为 JSON 文件。",
+      "inputs": [
+        {
+          "id": "mode",
+          "kind": "radio",
+          "label": "练习模式",
+          "required": true,
+          "options": [
+            {
+              "value": "sequential",
+              "label": "顺序刷题"
+            },
+            {
+              "value": "random",
+              "label": "随机抽题"
+            },
+            {
+              "value": "domain",
+              "label": "按章节抽题"
+            },
+            {
+              "value": "wrong",
+              "label": "错题复刷"
+            }
+          ]
+        },
+        {
+          "id": "domain",
+          "kind": "radio",
+          "label": "章节范围",
+          "options": [
+            {
+              "value": "all",
+              "label": "全部章节"
+            },
+            {
+              "value": "d1",
+              "label": "域1：设计安全架构"
+            },
+            {
+              "value": "d2",
+              "label": "域2：设计弹性架构"
+            },
+            {
+              "value": "d3",
+              "label": "域3：设计高性能架构"
+            },
+            {
+              "value": "d4",
+              "label": "域4：设计成本优化架构"
+            }
+          ]
+        },
+        {
+          "id": "lang",
+          "kind": "radio",
+          "label": "解析语言",
+          "options": [
+            {
+              "value": "zh",
+              "label": "中文解析"
+            },
+            {
+              "value": "en",
+              "label": "English"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "判定结果与学习记录",
+        "description": "提交后原地展示判定条（对/错、正确答案、多选注明应选数）、中英解析与官方文档链接，进度环与错题本、收藏状态即时更新；「导出学习记录」按钮生成 JSON 文件下载"
+      },
+      "acceptance": [
+        {
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 400
+            },
+            {
+              "do": "click",
+              "nth": [
+                0
+              ],
+              "target": "[data-option]"
+            },
+            {
+              "do": "click",
+              "target": "[data-submit]"
+            },
+            {
+              "do": "wait",
+              "ms": 200
+            },
+            {
+              "do": "assert-text",
+              "contains": "解析",
+              "target": "[data-verdict]"
+            },
+            {
+              "do": "assert-attr",
+              "attr": "aria-pressed",
+              "equals": "true",
+              "nth": 0,
+              "target": "[data-option]"
+            }
+          ],
+          "expect": [],
+          "given": {},
+          "id": "order-set-verdict"
+        },
+        {
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 400
+            },
+            {
+              "do": "click",
+              "nth": [
+                1
+              ],
+              "target": "[data-option]"
+            },
+            {
+              "do": "click",
+              "target": "[data-submit]"
+            },
+            {
+              "do": "click",
+              "target": "[data-bookmark]"
+            },
+            {
+              "do": "assert-attr",
+              "attr": "aria-pressed",
+              "equals": "true",
+              "target": "[data-bookmark]"
+            }
+          ],
+          "expect": [],
+          "given": {},
+          "id": "wrong-book-mark"
+        },
+        {
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 400
+            },
+            {
+              "do": "click",
+              "nth": [
+                0
+              ],
+              "target": "[data-option]"
+            },
+            {
+              "do": "click",
+              "target": "[data-submit]"
+            },
+            {
+              "do": "click",
+              "target": "[data-export]"
+            },
+            {
+              "do": "download",
+              "minBytes": 50,
+              "target": "导出学习记录",
+              "type": "json"
+            }
+          ],
+          "expect": [],
+          "given": {},
+          "id": "export-json"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "题目内容经本站后端只读接口取回；作答、判定、错题、收藏与进度全部在访客浏览器本地计算与存储，不上传服务器，导出的 JSON 文件也只在访客设备上生成"
+    },
+    {
+      "id": "contact-message",
+      "title": "给刷题呀留言",
+      "jtbd": "把访客在联系表单填写的邮箱与留言内容经本站联系表单通道发送给站长，并在按钮旁的状态行显示发送结果",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "你的邮箱",
+          "placeholder": "you@example.com",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "想说的话",
+          "placeholder": "写明考试、题目编号和你的预期",
+          "required": true,
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "发送状态",
+        "description": "发送按钮旁的状态行显示发送成功或失败提示"
+      },
+      "acceptance": [
+        {
+          "id": "send-message",
+          "given": {
+            "email": "reader@example.com",
+            "message": "SAA 第 12 题解析里 VPC 的说法似乎有误"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-contact-status]",
+              "contains": "已收到你的留言"
+            }
+          ]
+        },
+        {
+          "id": "contact-daily-cap",
+          "given": {
+            "email": "quota@example.com",
+            "message": "这是同一位访客当日的几条留言，用来验证每日免费额度用完后的友好提示"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-contact-status]",
+              "contains": "今天留言次数已用完"
+            }
+          ]
+        }
+      ],
+      "execution": "server",
+      "privacy": "in-browser",
+      "privacyNote": "留言仅经本站联系表单通道发送给站长，不在访客浏览器长期保存"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "在所选考试（首期为 AWS SAA-C03）的题库中按顺序、随机、章节或错题范围抽题，以单选或多选逐题作答，提交后即时判定对错并展示中文或英文解析，把作答记录、错题标记、收藏与刷题进度保存在访客浏览器本地，并支持把学习记录导出为 JSON 文件。"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "cc7d92def80275942d9b6916e1ff9b44a6e9757bf4c8d840cd59b093e8f72320",
+  "assetPlan": [
+    {
+      "path": "/images/hero-night-code.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/4218883/pexels-photo-4218883.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/computer-with-code-4218883/",
+      "license": "pexels-license",
+      "attribution": "Paras Katwal via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "全幅沉入首屏顶部，叠墨蓝渐变压暗至约 82% 不透明度，只作氛围底，不与工具卡争夺注意力；题干与选项所在的练习卡叠在它之上的实心面板上"
+    },
+    {
+      "path": "/images/desk-study-planner.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/14807516/pexels-photo-14807516.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/journal-and-cups-on-a-desk-14807516/",
+      "license": "pexels-license",
+      "attribution": "İlknur Çelik via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "窄幅圆角卡插在「怎么用」正文右栏，暖色一帧压住暗版面，不裁人脸"
+    },
+    {
+      "path": "/images/checklist-notebook.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/11616422/pexels-photo-11616422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-white-paper-11616422/",
+      "license": "pexels-license",
+      "attribution": "Sergey Torbik via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/practice/aws-saa/",
+      "sectionId": "how-to-practice",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "窄幅圆角卡放在「怎么练」步骤旁，勾选动作与涂格 motif 同构"
+    },
+    {
+      "path": "/images/calendar-progress.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "gallery media",
+      "source": "https://images.pexels.com/photos/29509324/pexels-photo-29509324.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/stylish-2025-planner-with-coffee-and-succulent-29509324/",
+      "license": "pexels-license",
+      "attribution": "Matheus Bertelli via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "画廊窄幅横排两帧之一，圆角，暖光与墨蓝版面形成一帧亮部"
+    },
+    {
+      "path": "/images/login-devices.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "gallery media",
+      "source": "https://images.pexels.com/photos/35296240/pexels-photo-35296240.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/financial-trading-workspace-at-night-in-dhaka-35296240/",
+      "license": "pexels-license",
+      "attribution": "Mehedi Hasan via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "画廊窄幅横排两帧之二，暗调与首屏墨蓝底自然衔接"
+    },
+    {
+      "path": "/images/account-two-devices.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/7255284/pexels-photo-7255284.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/high-angle-shot-of-two-people-using-their-laptop-while-working-in-the-office-7255284/",
+      "license": "pexels-license",
+      "attribution": "MART PRODUCTION via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/practice/aws-saa/",
+      "sectionId": "exam-overview",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "窄幅圆角卡放在考试概览正文旁，白天光与页内其他暖色帧一致"
+    },
+    {
+      "path": "/images/pricing-desk.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/19826624/pexels-photo-19826624.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/x-logo-on-apple-macbook-and-smartphone-on-desk-19826624/",
+      "license": "pexels-license",
+      "attribution": "Matias Mango via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "plans",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "窄幅圆角卡放在套餐卡下方权益对照区旁，弱化处理不与价格大字争夺"
+    },
+    {
+      "path": "/images/contact-letter.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/5425602/pexels-photo-5425602.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-writing-on-a-paper-5425602/",
+      "license": "pexels-license",
+      "attribution": "Anna Tarazevich via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "how-to-write",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "表单右栏窄幅圆角卡，笔与纸的暖色一帧"
+    },
+    {
+      "path": "/images/entities/mode-sequence.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mode-sequence",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mode-random.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mode-random",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mode-domain.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mode-domain",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mode-wrong.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mode-wrong",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saa-exam-format.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saa-exam-format",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saa-question-types.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saa-question-types",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saa-exam-cost.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saa-exam-cost",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saa-exam-languages.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saa-exam-languages",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saa-target-candidate.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saa-target-candidate",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/json.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "学习记录导出JSON文件",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#0C1420;--surface:#152232;--surface-2:#1C2C42;--text:#E9F0F7;--text-dim:#A8B8CB;--accent:#F5B84A;--accent-ink:#1A1206;--correct:#46C08A;--wrong:#E86A5E;--line:#3A4A60;--radius-card:12px;--radius-control:8px;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--container:1200px;font-family:'Noto Sans SC',system-ui,sans-serif}html{background:var(--background);color:var(--text)}body{margin:0;line-height:1.75;font-size:16px}h1,h2,h3{text-wrap:balance;font-weight:700;line-height:1.3}p,li,figcaption{text-wrap:pretty}a{color:var(--accent)}.btn-primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:var(--radius-control);min-height:44px;padding:0 24px;font-size:16px;cursor:pointer;transition:background 150ms ease-out}.btn-primary:hover{background:#E3A636}.btn-primary:active{background:#D2962A}.btn-primary[aria-disabled=true]{background:#5A5140;color:#B7AE9C;cursor:not-allowed}.btn-primary:focus-visible,.btn-ghost:focus-visible,.card:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:var(--radius-control);min-height:44px;padding:0 20px;cursor:pointer}.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}.card{background:var(--surface);border-radius:var(--radius-card);padding:var(--space-4)}.option{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--radius-control);padding:14px 16px;min-height:48px;cursor:pointer;background:var(--surface-2)}.option:hover{border-color:var(--accent)}.option[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}select,input,textarea{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-control);min-height:44px;padding:0 12px;font:inherit}textarea{padding:12px;line-height:1.7}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "saa-practice",
+      "contact-message"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/hero-night-code.jpg",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "产品",
+      "links": [
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "AWS SAA 刷题练习",
+          "href": "/practice/aws-saa/"
+        },
+        {
+          "label": "价格",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "支持",
+      "links": [
+        {
+          "label": "联系我们",
+          "href": "/contact/"
+        },
+        {
+          "label": "Cookie 说明",
+          "href": "/cookies/"
+        }
+      ]
+    },
+    {
+      "title": "法律",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "使用条款",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "刷题呀为独立备考工具，与 Amazon Web Services 无隶属关系；题目仅供备考学习参考。游客的作答与进度仅保存在你自己的浏览器中。",
+  "attribution": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "analyticsTags": {
+    "ga4": "G-7CTMP3KJ25"
+  }
+}

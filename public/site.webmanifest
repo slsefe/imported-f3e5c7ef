@@ -1,0 +1,16 @@
+{
+  "name": "刷题呀",
+  "short_name": "刷题呀",
+  "description": "免费免登录刷 AWS SAA-C03 题库：单选多选逐题作答、中文解析、错题自动标记、收藏与刷题进度保存在本地浏览器，学习记录随时导出。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0c1420",
+  "theme_color": "#0c1420",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

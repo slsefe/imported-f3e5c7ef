@@ -1,0 +1,659 @@
+{
+  "exam": "saa-c03",
+  "examLabel": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+  "version": "2026-11-29.1",
+  "domains": [
+    { "id": "d1", "label": "域1：设计安全架构", "short": "安全架构", "weight": 30 },
+    { "id": "d2", "label": "域2：设计弹性架构", "short": "弹性架构", "weight": 26 },
+    { "id": "d3", "label": "域3：设计高性能架构", "short": "高性能架构", "weight": 24 },
+    { "id": "d4", "label": "域4：设计成本优化架构", "short": "成本优化架构", "weight": 20 }
+  ],
+  "questions": [
+    {
+      "id": "saa-0001",
+      "domain": "d1",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "安全团队要求：S3 存储桶中的对象必须静态加密，且每一次解密调用都要能被审计追踪。应选择哪种加密方式？",
+      "stemEn": "A security team requires that objects in an S3 bucket are encrypted at rest and that every decryption call can be traced for auditing. Which encryption option should be used?",
+      "options": [
+        { "key": "A", "textZh": "SSE-S3（由 S3 完全托管的密钥）", "textEn": "SSE-S3 with keys fully managed by S3" },
+        { "key": "B", "textZh": "SSE-KMS（AWS KMS 托管密钥）", "textEn": "SSE-KMS with an AWS KMS key" },
+        { "key": "C", "textZh": "SSE-C（客户在每次请求中自带密钥）", "textEn": "SSE-C with customer-provided keys on every request" },
+        { "key": "D", "textZh": "不加密，只靠 IAM 策略限制访问", "textEn": "No encryption; rely on IAM policies only" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "SSE-KMS 使用 AWS KMS 密钥加密对象，密钥的每次使用（包括解密）都会写入 CloudTrail，天然满足审计要求。SSE-S3 的密钥由 S3 完全托管，无法按密钥审计；SSE-C 要求客户在每次请求中携带密钥，AWS 不保存密钥，轮换与审计都落到客户身上。",
+      "explanationEn": "SSE-KMS encrypts objects with an AWS KMS key, and every use of that key — including decryption — is logged to CloudTrail, which satisfies the audit requirement. SSE-S3 keys are fully managed by S3 and cannot be audited per key; SSE-C puts key handling and rotation entirely on the customer.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0002",
+      "domain": "d1",
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "中等",
+      "stemZh": "关于 IAM 的使用，下面哪些做法符合 AWS 最佳实践？（选择两项）",
+      "stemEn": "Which of the following align with AWS IAM best practices? (Select TWO.)",
+      "options": [
+        { "key": "A", "textZh": "为 root 用户启用多因素认证（MFA），并尽量不直接使用 root", "textEn": "Enable MFA on the root user and avoid using root directly" },
+        { "key": "B", "textZh": "应用程序使用 IAM 角色，而不是长期访问密钥", "textEn": "Applications assume IAM roles instead of long-lived access keys" },
+        { "key": "C", "textZh": "所有团队成员共用一个 IAM 用户以简化管理", "textEn": "Share one IAM user across the whole team for simplicity" },
+        { "key": "D", "textZh": "日常运维直接使用 root 账户", "textEn": "Use the root account for day-to-day operations" },
+        { "key": "E", "textZh": "给所有用户授予 AdministratorAccess 以避免权限报错", "textEn": "Grant everyone AdministratorAccess to avoid permission errors" }
+      ],
+      "answerKeys": ["A", "B"],
+      "explanationZh": "root 账户权限最大，应启用 MFA 并且只在极少数任务中使用；应用程序应使用 IAM 角色，避免把长期密钥硬编码进代码或配置。共享用户、日常使用 root 和普遍授予 AdministratorAccess 都违背最小权限原则。",
+      "explanationEn": "The root user is the most powerful identity: protect it with MFA and use it only for rare tasks. Applications should assume IAM roles so no long-lived keys sit in code or config. Shared users, daily root use, and blanket AdministratorAccess all violate least privilege.",
+      "docUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0003",
+      "domain": "d1",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "简单",
+      "stemZh": "Web 服务器的安全组只放行了入站 443 端口，但 HTTPS 的响应流量仍能正常返回客户端。原因是？",
+      "stemEn": "A web server's security group allows inbound TCP 443 only, yet HTTPS response traffic still reaches clients. Why?",
+      "options": [
+        { "key": "A", "textZh": "安全组是有状态的，自动允许已建立连接的返回流量", "textEn": "Security groups are stateful and automatically allow return traffic for established connections" },
+        { "key": "B", "textZh": "必须再为出站流量单独放行 443 端口", "textEn": "Outbound 443 must be allowed separately for responses" },
+        { "key": "C", "textZh": "网络 ACL 会自动放行所有响应流量", "textEn": "Network ACLs automatically allow all response traffic" },
+        { "key": "D", "textZh": "弹性 IP 负责把响应路由回客户端", "textEn": "Elastic IPs route responses back to clients" }
+      ],
+      "answerKeys": ["A"],
+      "explanationZh": "安全组是有状态的：只要入站连接被放行，对应的返回流量自动放行，与方向规则无关。网络 ACL 是无状态的，出入站都要显式写规则。弹性 IP 只是静态公网地址，与连接跟踪无关。",
+      "explanationEn": "Security groups are stateful: once an inbound connection is allowed, its return traffic is allowed automatically, regardless of outbound rules. Network ACLs are stateless and need explicit rules in both directions. Elastic IPs are just static public addresses.",
+      "docUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0004",
+      "domain": "d1",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "应用的数据库用户名和密码需要定期自动轮换，且不能硬编码在代码里。最合适的方案是？",
+      "stemEn": "An application's database credentials must rotate automatically and must not be hardcoded. What is the BEST fit?",
+      "options": [
+        { "key": "A", "textZh": "把凭据存到 S3，用 IAM 策略限制读取", "textEn": "Store credentials in S3 behind an IAM policy" },
+        { "key": "B", "textZh": "用 AWS Secrets Manager 托管凭据并配置自动轮换，应用运行时取回", "textEn": "Keep credentials in AWS Secrets Manager with automatic rotation; the app fetches them at runtime" },
+        { "key": "C", "textZh": "把凭据写进 AMI 里的环境变量", "textEn": "Bake credentials into environment variables in the AMI" },
+        { "key": "D", "textZh": "把密码保存在 CloudWatch 日志组里", "textEn": "Keep the password in a CloudWatch log group" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "Secrets Manager 专为凭据设计：支持为 RDS 等原生数据源配置自动轮换，应用通过 API 在运行时取回，凭据不落盘、不进代码。S3 存凭据没有轮换机制；AMI 里的环境变量会随镜像扩散；日志组用于观测而非存密。",
+      "explanationEn": "Secrets Manager is built for this: it can rotate database credentials natively (including RDS), and applications fetch the current secret at runtime via API — nothing lands in code or images. S3 offers no rotation; AMI variables spread with the image; log groups are for observability, not secrets.",
+      "docUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0005",
+      "domain": "d1",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "简单",
+      "stemZh": "公司要求从根本上防止任何 S3 存储桶被意外设置成公开可读。最直接的做法是？",
+      "stemEn": "A company wants to fundamentally prevent any S3 bucket from accidentally becoming publicly readable. What is the most direct control?",
+      "options": [
+        { "key": "A", "textZh": "只依赖每个对象的 IAM 策略", "textEn": "Rely on per-object IAM policies only" },
+        { "key": "B", "textZh": "在账户层与存储桶层都开启「阻止公开访问（Block Public Access）」", "textEn": "Enable Block Public Access at both the account and bucket level" },
+        { "key": "C", "textZh": "给所有对象开启静态加密", "textEn": "Enable encryption at rest on all objects" },
+        { "key": "D", "textZh": "关闭存储桶版本控制", "textEn": "Turn off versioning on the buckets" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "S3 阻止公开访问是账户与存储桶两层的总开关：开启后，任何让存储桶或对象公开的 ACL、策略设置都会被拒绝生效，从机制上杜绝误配置。加密与版本控制解决的是保密与覆盖问题，不控制公开访问。",
+      "explanationEn": "S3 Block Public Access is a master switch at the account and bucket levels: when enabled, any ACL or policy setting that would make a bucket or object public is rejected outright. Encryption and versioning address confidentiality and overwrites, not public access.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0006",
+      "domain": "d1",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "简单",
+      "stemZh": "一个部署在 AWS 上的公开网站，默认就具备的 DDoS 基础防护是？",
+      "stemEn": "A public website hosted on AWS has which baseline DDoS protection by default?",
+      "options": [
+        { "key": "A", "textZh": "AWS Shield Advanced（需订阅，默认生效）", "textEn": "AWS Shield Advanced (subscribed and active by default)" },
+        { "key": "B", "textZh": "AWS Shield Standard（免费，自动启用）", "textEn": "AWS Shield Standard (free and enabled automatically)" },
+        { "key": "C", "textZh": "AWS WAF 默认规则会拦截所有 DDoS 流量", "textEn": "AWS WAF default rules block all DDoS traffic" },
+        { "key": "D", "textZh": "Network Firewall 在每个可用区默认开启", "textEn": "Network Firewall is on by default in every AZ" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "AWS Shield Standard 对所有 AWS 客户自动启用、免费，提供常见的网络层与传输层 DDoS 防护；Shield Advanced 是付费服务，需要主动订阅才有增强防护与费用保护。WAF 是 Web 应用层防火墙，不默认拦截 DDoS。",
+      "explanationEn": "AWS Shield Standard is enabled automatically for every AWS customer at no cost and covers common network- and transport-layer DDoS. Shield Advanced is a paid subscription with enhanced protections and cost safeguards. WAF is a web application firewall and does not block DDoS by default.",
+      "docUrl": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0007",
+      "domain": "d1",
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "中等",
+      "stemZh": "按照 AWS 共享责任模型，下列哪些属于 AWS 负责的事项？（选择两项）",
+      "stemEn": "Under the AWS shared responsibility model, which of the following are AWS's responsibility? (Select TWO.)",
+      "options": [
+        { "key": "A", "textZh": "数据中心机柜与硬件的物理安全", "textEn": "Physical security of data center racks and hardware" },
+        { "key": "B", "textZh": "客户数据在 S3 中如何加密", "textEn": "How customer data in S3 is encrypted" },
+        { "key": "C", "textZh": "可用区内服务器硬件的维护与更换", "textEn": "Maintaining and replacing server hardware in the AZs" },
+        { "key": "D", "textZh": "客户 IAM 策略的配置", "textEn": "Configuring the customer's IAM policies" },
+        { "key": "E", "textZh": "访客操作系统内的防火墙设置", "textEn": "Firewall settings inside the guest operating system" }
+      ],
+      "answerKeys": ["A", "C"],
+      "explanationZh": "AWS 负责「云本身的安全」：物理设施、硬件、基础服务（如 hypervisor）；客户负责「云内的安全」：数据加密、IAM 配置、访客操作系统等。B、D、E 都是客户侧的责任。",
+      "explanationEn": "AWS is responsible for security OF the cloud: facilities, hardware, and the foundational services. Customers are responsible for security IN the cloud: data encryption, IAM configuration, and the guest OS — options B, D and E.",
+      "docUrl": "https://docs.aws.amazon.com/whitepapers/latest/introduction-to-aws-security/shared-responsibility-model.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0008",
+      "domain": "d1",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "EC2 实例上的应用需要读取一个指定的 S3 存储桶。最安全的凭证提供方式是？",
+      "stemEn": "An application on an EC2 instance needs to read one specific S3 bucket. What is the most secure way to provide credentials?",
+      "options": [
+        { "key": "A", "textZh": "把 IAM 用户的访问密钥写进应用配置文件", "textEn": "Write an IAM user's access keys into the app config" },
+        { "key": "B", "textZh": "给实例挂载 IAM 角色，按最小权限只授予该存储桶的读取权", "textEn": "Attach an IAM role to the instance, granting read only on that bucket" },
+        { "key": "C", "textZh": "在每次请求里用长期密钥手动签名", "textEn": "Sign every request manually with long-lived keys" },
+        { "key": "D", "textZh": "把该存储桶设置为公开可读", "textEn": "Make the bucket publicly readable" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "IAM 角色由 EC2 自动提供临时凭证并自动轮换，无需在实例或代码里保存任何长期密钥；再按最小权限只授予目标存储桶的读取动作。长期密钥会泄漏且要手动轮换；公开存储桶则完全放弃了访问控制。",
+      "explanationEn": "An instance profile role delivers temporary credentials to EC2 automatically and rotates them — no long-lived key is ever stored on the instance or in code. Scope the role to read only that bucket. Long-lived keys leak and need manual rotation; a public bucket abandons access control entirely.",
+      "docUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0101",
+      "domain": "d2",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "简单",
+      "stemZh": "应用需要将消息异步解耦，并在消费端故障时缓冲消息。应使用哪项服务？",
+      "stemEn": "An application needs asynchronous decoupling with message buffering when consumers fail. Which service should be used?",
+      "options": [
+        { "key": "A", "textZh": "Amazon SQS", "textEn": "Amazon SQS" },
+        { "key": "B", "textZh": "Amazon Route 53", "textEn": "Amazon Route 53" },
+        { "key": "C", "textZh": "AWS Direct Connect", "textEn": "AWS Direct Connect" },
+        { "key": "D", "textZh": "Amazon CloudWatch Logs", "textEn": "Amazon CloudWatch Logs" }
+      ],
+      "answerKeys": ["A"],
+      "explanationZh": "SQS 是托管消息队列：生产者把消息写入队列即可返回，消费者按自己的节奏拉取，消费端故障时消息保留在队列中等待恢复，天然完成解耦与缓冲。Route 53 是 DNS，Direct Connect 是专线，CloudWatch Logs 是日志服务。",
+      "explanationEn": "Amazon SQS is a managed queue: producers enqueue and return immediately, consumers pull at their own pace, and messages are retained while the consumer is down — decoupling and buffering by design. Route 53 is DNS, Direct Connect is a dedicated link, CloudWatch Logs is log storage.",
+      "docUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0102",
+      "domain": "d2",
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "中等",
+      "stemZh": "哪些做法能提高多可用区应用的可用性？（选择两项）",
+      "stemEn": "Which actions improve the availability of a multi-AZ application? (Select TWO.)",
+      "options": [
+        { "key": "A", "textZh": "在多个可用区部署实例并使用弹性负载均衡", "textEn": "Deploy instances across AZs behind an Elastic Load Balancer" },
+        { "key": "B", "textZh": "使用 Auto Scaling 自动替换不健康的实例", "textEn": "Use Auto Scaling to replace unhealthy instances automatically" },
+        { "key": "C", "textZh": "把所有实例集中在同一个可用区", "textEn": "Keep all instances in a single AZ" },
+        { "key": "D", "textZh": "关闭健康检查以减少开销", "textEn": "Turn off health checks to reduce overhead" },
+        { "key": "E", "textZh": "用一台更大的实例承载全部流量", "textEn": "Serve all traffic from one larger instance" }
+      ],
+      "answerKeys": ["A", "B"],
+      "explanationZh": "跨可用区部署配合负载均衡，可以在单一可用区故障时继续服务；Auto Scaling 依据健康检查自动替换不健康实例。集中单 AZ、关闭健康检查、单点大实例都会放大故障影响面。",
+      "explanationEn": "Multi-AZ deployment behind a load balancer keeps serving through a single-AZ failure, and Auto Scaling replaces unhealthy instances based on health checks. Consolidating into one AZ, disabling health checks, or a single large instance all widen the blast radius.",
+      "docUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0103",
+      "domain": "d2",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "简单",
+      "stemZh": "需要为关系数据库实现跨可用区的高可用与自动故障转移，应选择？",
+      "stemEn": "You need cross-AZ high availability with automatic failover for a relational database. What should you choose?",
+      "options": [
+        { "key": "A", "textZh": "Amazon RDS 多可用区部署", "textEn": "Amazon RDS Multi-AZ deployment" },
+        { "key": "B", "textZh": "单可用区 RDS 加每日手动备份", "textEn": "Single-AZ RDS with daily manual backups" },
+        { "key": "C", "textZh": "把数据库放在 EC2 实例存储卷上", "textEn": "Put the database on EC2 instance storage" },
+        { "key": "D", "textZh": "用 S3 存储事务数据", "textEn": "Store transactional data in S3" }
+      ],
+      "answerKeys": ["A"],
+      "explanationZh": "RDS 多可用区部署在另一个可用区维护同步备用实例，主实例故障或维护时自动故障转移，应用只需连同一个端点。单 AZ 加手动备份既不满足高可用，故障恢复也要人工介入。",
+      "explanationEn": "RDS Multi-AZ keeps a synchronous standby in another AZ and fails over automatically during a failure or maintenance, with the application connecting to one unchanged endpoint. Single-AZ with manual backups meets neither the availability nor the recovery requirement.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0104",
+      "domain": "d2",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "应用目前只在单个可用区运行。要求某个可用区发生故障时自动恢复服务，成本可控。最合适的做法是？",
+      "stemEn": "An application runs in a single AZ today. It must recover automatically when one AZ fails, at controlled cost. What is the BEST approach?",
+      "options": [
+        { "key": "A", "textZh": "故障发生后，运维手动在新可用区启动实例", "textEn": "Have operations launch instances in another AZ manually after a failure" },
+        { "key": "B", "textZh": "创建跨多个可用区的 Auto Scaling 组，前置弹性负载均衡", "textEn": "Create a multi-AZ Auto Scaling group behind an Elastic Load Balancer" },
+        { "key": "C", "textZh": "把实例规格加倍以提高容错能力", "textEn": "Double the instance size for extra headroom" },
+        { "key": "D", "textZh": "每天为实例制作 EBS 快照", "textEn": "Take EBS snapshots every day" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "跨可用区的 Auto Scaling 组配合健康检查，会在某个可用区不可用时自动在其余可用区补齐实例，ELB 把流量导到健康实例——恢复是自动的，平时只付多 AZ 实例的差额成本。手动启动不满足“自动”；加规格与快照都解决不了可用区级故障。",
+      "explanationEn": "A multi-AZ Auto Scaling group with health checks automatically replenishes capacity in the remaining AZs when one AZ fails, while the ELB routes traffic to healthy instances — recovery is automatic and the steady-state cost is just the extra-AZ instances. Manual launches are not automatic; bigger instances and snapshots do not address an AZ failure.",
+      "docUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0105",
+      "domain": "d2",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "较难",
+      "stemZh": "主区域的生产站点故障时，希望 DNS 自动把解析切到备区域的灾备站点，恢复后再切回。应使用 Route 53 的哪种路由策略？",
+      "stemEn": "When the primary regional site fails, DNS should switch resolution to the disaster-recovery site in another Region and switch back on recovery. Which Route 53 routing policy fits?",
+      "options": [
+        { "key": "A", "textZh": "加权路由策略", "textEn": "Weighted routing" },
+        { "key": "B", "textZh": "故障转移路由策略（主/备）", "textEn": "Failover routing (primary/secondary)" },
+        { "key": "C", "textZh": "地理位置路由策略", "textEn": "Geolocation routing" },
+        { "key": "D", "textZh": "延迟路由策略", "textEn": "Latency routing" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "故障转移路由为主记录配置健康检查：主站点不健康时，Route 53 自动把解析切到备记录，主站点恢复后再切回。加权用于按比例分流，地理位置按访问者位置，延迟路由按网络延迟选择区域——都不以“故障”为切换条件。",
+      "explanationEn": "Failover routing pairs a primary record (with a health check) and a secondary record: when the primary turns unhealthy, Route 53 resolves to the secondary and switches back on recovery. Weighted splits traffic by ratio, geolocation by visitor location, latency by network latency — none switch on failure.",
+      "docUrl": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0106",
+      "domain": "d2",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "同一个域名下，/api 路径的流量要转发到容器服务，/web 路径要转发到静态站点服务。应使用哪种负载均衡器？",
+      "stemEn": "On one domain, /api traffic must go to a container service and /web traffic to a static site service. Which load balancer fits?",
+      "options": [
+        { "key": "A", "textZh": "Network Load Balancer（按端口分流）", "textEn": "Network Load Balancer (routes by port)" },
+        { "key": "B", "textZh": "Application Load Balancer，监听器规则按路径转发到不同目标组", "textEn": "Application Load Balancer with listener rules forwarding by path to different target groups" },
+        { "key": "C", "textZh": "Classic Load Balancer，手动配置权重", "textEn": "Classic Load Balancer with manual weights" },
+        { "key": "D", "textZh": "Route 53 按路径解析到不同 IP", "textEn": "Route 53 resolving different IPs per path" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "ALB 工作在应用层（HTTP/HTTPS），监听器规则可以按路径、主机头、查询参数等条件把请求转发到不同目标组，正是「同域名按路径分流」的场景。NLB 工作在传输层按端口/连接分流，看不懂 URL 路径；DNS 解析根本区分不了路径。",
+      "explanationEn": "An ALB works at the application layer: listener rules can route by path, host header, or query string to different target groups — exactly this per-path split on one domain. An NLB operates at layer 4 by port/connection and cannot see URL paths, and DNS cannot distinguish paths at all.",
+      "docUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0107",
+      "domain": "d2",
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "中等",
+      "stemZh": "队列消费端处理时常不稳定，需要保证消息不丢、失败可重试。以下哪些配置组合是合理的？（选择两项）",
+      "stemEn": "A queue's consumers have variable processing times; messages must not be lost and failures must be retryable. Which two configurations fit? (Select TWO.)",
+      "options": [
+        { "key": "A", "textZh": "为队列设置合理的可见性超时，处理失败的消息超时后重新可见", "textEn": "Set a sound visibility timeout so failed messages become visible again" },
+        { "key": "B", "textZh": "配置死信队列（DLQ），多次投递仍失败的消息进入其中", "textEn": "Configure a dead-letter queue for messages that fail delivery repeatedly" },
+        { "key": "C", "textZh": "把消息保留周期设为 0，失败消息立即删除", "textEn": "Set the message retention period to 0 so failed messages vanish" },
+        { "key": "D", "textZh": "关闭长轮询，让消费者尽快返回", "textEn": "Disable long polling so consumers return faster" }
+      ],
+      "answerKeys": ["A", "B"],
+      "explanationZh": "可见性超时决定一条消息被取出后多久内其他消费者不可见；处理失败时超时到期消息重新可见，即自动重试。死信队列承接多次投递仍失败的消息，便于排查而不丢数据。保留期归零会让消息直接丢失；关闭长轮询只增加空轮询成本。",
+      "explanationEn": "The visibility timeout defines how long a received message stays invisible; if processing fails, the timeout expires and the message returns for retry. A dead-letter queue collects messages that exhaust their retries so data is not lost. A zero retention period discards messages; disabling long polling only adds empty polls.",
+      "docUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0108",
+      "domain": "d2",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "为满足灾备要求，S3 中的对象需要持续复制到另一个区域。应采用？",
+      "stemEn": "For disaster recovery, objects in S3 must be continuously replicated to another Region. What should be used?",
+      "options": [
+        { "key": "A", "textZh": "定时下载后再手动上传到另一区域", "textEn": "Periodic downloads and manual re-uploads to the other Region" },
+        { "key": "B", "textZh": "S3 跨区域复制（CRR）", "textEn": "S3 Cross-Region Replication (CRR)" },
+        { "key": "C", "textZh": "开启 S3 智能分层", "textEn": "Enable S3 Intelligent-Tiering" },
+        { "key": "D", "textZh": "把对象归档到 Glacier", "textEn": "Archive the objects to Glacier" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "跨区域复制（CRR）在配置后持续把新写入的对象自动复制到目标区域的存储桶（源与目标桶都需开启版本控制），满足异地灾备的持续同步要求。智能分层与 Glacier 解决的是存储成本分层，不复制数据；手动下载上传既不及时也不可靠。",
+      "explanationEn": "Cross-Region Replication continuously and automatically copies newly written objects to a bucket in the target Region (versioning required on both) — exactly the standing DR copy requirement. Intelligent-Tiering and Glacier manage storage cost tiers, not replication; manual copy jobs are neither timely nor reliable.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0201",
+      "domain": "d3",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "简单",
+      "stemZh": "某公司需要在 AWS 上托管一个静态网站，要求低成本、低运维，并为全球访问者提供低延迟。最合适的方案是？",
+      "stemEn": "A company must host a static website on AWS with low cost and low operational overhead, and low latency for visitors worldwide. Which is the BEST solution?",
+      "options": [
+        { "key": "A", "textZh": "在 EC2 实例上部署 Web 服务器", "textEn": "Deploy a web server on an EC2 instance" },
+        { "key": "B", "textZh": "使用 S3 存储桶托管站点，并配置 CloudFront 分发", "textEn": "Host the site in an S3 bucket served through CloudFront" },
+        { "key": "C", "textZh": "使用 RDS 存储页面内容", "textEn": "Store the page content in RDS" },
+        { "key": "D", "textZh": "使用 EFS 挂载到本地服务器", "textEn": "Mount the site from EFS on local servers" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "静态站点最适合 S3 托管加 CloudFront 全球分发：没有服务器要维护，按用量付费，内容缓存在边缘节点让全球访客就近读取。EC2 需要自己管系统与扩容，RDS、EFS 与静态站点托管场景无关。",
+      "explanationEn": "A static site fits S3 hosting behind CloudFront: no servers to manage, pay-per-use pricing, and content cached at edge locations so visitors worldwide read from nearby nodes. EC2 means managing servers and scaling yourself; RDS and EFS do not belong in this picture.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0202",
+      "domain": "d3",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "数据库读负载很高，业务可以容忍轻微的数据复制延迟。最经济的提升读取性能方案是？",
+      "stemEn": "A database has heavy read load and the business tolerates slightly stale reads. What is the MOST cost-effective way to improve read performance?",
+      "options": [
+        { "key": "A", "textZh": "创建 RDS 只读副本分担读流量", "textEn": "Create RDS read replicas to offload read traffic" },
+        { "key": "B", "textZh": "把主实例升级为最大规格", "textEn": "Scale the primary up to the largest instance class" },
+        { "key": "C", "textZh": "把数据迁移到磁带备份", "textEn": "Move data to tape backups" },
+        { "key": "D", "textZh": "直接删除部分数据表", "textEn": "Delete some tables outright" }
+      ],
+      "answerKeys": ["A"],
+      "explanationZh": "只读副本按只读负载横向扩展，把查询从主实例分走，成本远低于纵向升级到超大规格，且适合可容忍复制延迟的读场景。纵向扩容让整库成本抬升一个台阶；后两项与提升读性能无关。",
+      "explanationEn": "Read replicas scale reads horizontally and take queries off the primary at a fraction of the cost of vertically scaling the primary, and they fit workloads that tolerate replication lag. Vertical scaling raises the whole database's cost a tier; the other two options do not improve reads.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0203",
+      "domain": "d3",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "需要让 CloudFront 在源站故障时继续返回已缓存的内容，应如何配置？",
+      "stemEn": "CloudFront should keep serving cached content even when the origin is down. What should be configured?",
+      "options": [
+        { "key": "A", "textZh": "开启缓存压缩", "textEn": "Enable cache compression" },
+        { "key": "B", "textZh": "配置源站故障转移（备用源）并让对象保持较长的缓存 TTL", "textEn": "Configure origin failover with a secondary origin and keep long cache TTLs" },
+        { "key": "C", "textZh": "提升查看器请求超时时间", "textEn": "Raise the viewer request timeout" },
+        { "key": "D", "textZh": "禁用 HTTPS", "textEn": "Disable HTTPS" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "源站故障转移允许为分发配置主、备两个源：主源不可用时 CloudFront 自动改从备源取内容；配合较长的 TTL，边缘节点在源站故障期间仍能直接返回缓存对象。压缩、超时与 HTTPS 都不改变「源站不可用时谁来供内容」。",
+      "explanationEn": "Origin failover lets a distribution carry a primary and a secondary origin: when the primary is unavailable, CloudFront fetches from the secondary. With long TTLs, edge locations keep answering from cache while the origin is down. Compression, timeouts and HTTPS do not change who serves content when the origin fails.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-failover.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0204",
+      "domain": "d3",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "商品详情页的热点查询每秒被请求上万次，数据库 CPU 持续偏高。哪种方案最直接地减少这类重复查询？",
+      "stemEn": "Hot product-detail queries hit the database tens of thousands of times per second and database CPU stays high. Which option most directly reduces these repeated queries?",
+      "options": [
+        { "key": "A", "textZh": "为数据库添加更多只读副本", "textEn": "Add more read replicas to the database" },
+        { "key": "B", "textZh": "用 ElastiCache（Redis）缓存热点查询结果", "textEn": "Cache hot query results in ElastiCache (Redis)" },
+        { "key": "C", "textZh": "把数据库实例规格再升一级", "textEn": "Upgrade the database to the next instance class" },
+        { "key": "D", "textZh": "把热点商品数据导出到 S3", "textEn": "Export hot product data to S3" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "重复读同一批热点数据的最佳去处是内存缓存：ElastiCache 以微秒到毫秒级的读取把绝大多数热点查询挡在数据库之外，直接降低数据库 CPU 与成本。加副本与升规格仍然每次都查库，只是把同一份重复计算扩大；S3 不适合做低延迟在线缓存。",
+      "explanationEn": "Repeatedly read hot data belongs in an in-memory cache: ElastiCache answers in microseconds-to-milliseconds and keeps the vast majority of hot queries away from the database, directly cutting database CPU and cost. Replicas or a bigger instance still run every query; S3 is not a low-latency online cache.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/WhatIs.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0205",
+      "domain": "d3",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "简单",
+      "stemZh": "点播平台的视频文件较大，全球用户都要求低延迟播放。最合适的分发方案是？",
+      "stemEn": "A video-on-demand platform serves large files to users worldwide who expect low-latency playback. What is the BEST delivery approach?",
+      "options": [
+        { "key": "A", "textZh": "所有用户直连位于单一区域的源站", "textEn": "Have all users fetch directly from the single-Region origin" },
+        { "key": "B", "textZh": "用 CloudFront 把视频缓存到全球边缘节点", "textEn": "Cache the videos at global edge locations with CloudFront" },
+        { "key": "C", "textZh": "在每个大洲自建一台源站服务器", "textEn": "Stand up one origin server per continent" },
+        { "key": "D", "textZh": "把视频切成更小的文件以加快下载", "textEn": "Cut videos into smaller files to speed downloads" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "大文件、全球受众正是 CloudFront 的场景：视频缓存在离用户最近的边缘节点，首字节延迟低且源站压力小，无需自建多区域服务器。直连源站让远端用户体验差；切文件改变的是体积，改变不了跨洋延迟。",
+      "explanationEn": "Large files with a global audience are exactly CloudFront's case: videos cache at the edge location nearest each viewer, giving low time-to-first-byte and taking load off the origin — no self-built multi-region fleet. Direct origin access hurts distant users, and cutting files changes size, not ocean latency.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0206",
+      "domain": "d3",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "应用以主键读取会话数据，要求毫秒级延迟，且流量随时可能从每秒几次涨到每秒几万次。应选择哪种存储？",
+      "stemEn": "An app reads session data by primary key with millisecond latency, and traffic can jump from a few reads per second to tens of thousands at any time. Which storage fits?",
+      "options": [
+        { "key": "A", "textZh": "EC2 上自建 MySQL", "textEn": "Self-managed MySQL on EC2" },
+        { "key": "B", "textZh": "Amazon DynamoDB 按主键访问", "textEn": "Amazon DynamoDB with key-based access" },
+        { "key": "C", "textZh": "S3 加 Athena 查询", "textEn": "S3 with Athena queries" },
+        { "key": "D", "textZh": "RDS 只读副本集群", "textEn": "A cluster of RDS read replicas" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "DynamoDB 是按主键访问的托管 NoSQL，设计上提供稳定的个位数毫秒延迟，且容量可随流量自动伸缩，正对「键值读取 + 流量剧变」。自建 MySQL 要自己扛高可用与扩容；Athena 是批量分析；只读副本集群成本高且不是键值模型。",
+      "explanationEn": "DynamoDB is a managed key-value store designed for consistent single-digit-millisecond access by primary key, with capacity that scales with the traffic curve — a match for key-based reads and wild traffic swings. Self-managed MySQL puts HA and scaling on you; Athena is batch analytics; a replica fleet is costly and not a key-value model.",
+      "docUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0207",
+      "domain": "d3",
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "中等",
+      "stemZh": "需要把多个 20 GB 的大文件尽快上传到 S3。哪些做法能明显提升上传速度？（选择两项）",
+      "stemEn": "Several 20 GB files must be uploaded to S3 as fast as possible. Which actions noticeably improve upload speed? (Select TWO.)",
+      "options": [
+        { "key": "A", "textZh": "使用分段上传（multipart upload）并行传输各部分", "textEn": "Use multipart upload to transfer parts in parallel" },
+        { "key": "B", "textZh": "启用 S3 Transfer Acceleration，经 CloudFront 边缘节点上传", "textEn": "Enable S3 Transfer Acceleration to upload via CloudFront edge locations" },
+        { "key": "C", "textZh": "上传前关闭存储桶版本控制", "textEn": "Disable versioning on the bucket before uploading" },
+        { "key": "D", "textZh": "把文件先移入 Glacier 再上传", "textEn": "Move the files into Glacier before uploading" },
+        { "key": "E", "textZh": "每次上传前重命名文件", "textEn": "Rename the files before every upload" }
+      ],
+      "answerKeys": ["A", "B"],
+      "explanationZh": "分段上传把大文件拆成多个部分并行上传，失败只需重传对应部分；Transfer Acceleration 利用 CloudFront 边缘节点经优化的 AWS 骨干网传大文件，跨洋场景提升明显。版本控制与归档存储类不影响上传速度，重命名更没有关系。",
+      "explanationEn": "Multipart upload splits a large object into parts transferred in parallel, and a failed part retries alone. Transfer Acceleration routes uploads through CloudFront edge locations over optimized AWS backbone links, helping most on long distances. Versioning and storage classes do not affect upload speed, and renaming changes nothing.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-overview.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0208",
+      "domain": "d3",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "较难",
+      "stemZh": "在线交易系统是高并发 OLTP 场景，需要复杂事务与 SQL，读性能要高于标准 MySQL 且能自动故障转移。应选择？",
+      "stemEn": "An online transactional system is a high-concurrency OLTP workload needing complex transactions and SQL, with read performance above standard MySQL and automatic failover. What fits?",
+      "options": [
+        { "key": "A", "textZh": "单实例 RDS MySQL", "textEn": "A single-instance RDS MySQL" },
+        { "key": "B", "textZh": "Amazon Aurora（多副本存储，读写分离，自动故障转移）", "textEn": "Amazon Aurora (multi-replica storage, read/write split, automatic failover)" },
+        { "key": "C", "textZh": "Amazon DynamoDB", "textEn": "Amazon DynamoDB" },
+        { "key": "D", "textZh": "Amazon Redshift", "textEn": "Amazon Redshift" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "Aurora 兼容 MySQL，存储层自动多副本与自愈，读可扩展到多个 Aurora 副本，故障转移通常在 30 秒内完成，读性能显著高于标准 MySQL——正对高并发 OLTP + SQL + 高可用。单实例没有读扩展与快速转移；DynamoDB 不是 SQL；Redshift 是 OLAP 分析型仓库，不适合交易。",
+      "explanationEn": "Aurora is MySQL-compatible with a self-healing multi-replica storage layer, scalable Aurora Replicas for reads, failover typically under 30 seconds, and throughput well above standard MySQL — built for high-concurrency OLTP with SQL and HA. A single instance offers neither read scaling nor fast failover; DynamoDB is not SQL; Redshift is an OLAP warehouse, wrong for transactions.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0301",
+      "domain": "d4",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "简单",
+      "stemZh": "一组每天只运行数小时、可以中断的批处理任务，最省钱的计算方案是？",
+      "stemEn": "A batch job runs a few hours per day and can be interrupted. Which is the MOST cost-effective compute option?",
+      "options": [
+        { "key": "A", "textZh": "Spot 实例", "textEn": "Spot Instances" },
+        { "key": "B", "textZh": "按需实例整月常开", "textEn": "On-Demand Instances running all month" },
+        { "key": "C", "textZh": "专用主机", "textEn": "Dedicated Hosts" },
+        { "key": "D", "textZh": "预留实例", "textEn": "Reserved Instances" }
+      ],
+      "answerKeys": ["A"],
+      "explanationZh": "Spot 实例以 AWS 剩余容量竞价提供，价格最低（相对按需通常省 60%–90%），代价是可能被回收——正适合可中断、可重跑的批处理。预留实例适合长期稳定负载；专用主机面向特定许可合规，成本最高。",
+      "explanationEn": "Spot Instances sell AWS's spare capacity at the lowest price (typically 60–90% off On-Demand), with the trade-off that capacity can be reclaimed — a fit for interruptible, rerunnable batch work. Reserved Instances suit steady long-term loads; Dedicated Hosts serve licensing needs and cost the most.",
+      "docUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0302",
+      "domain": "d4",
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "中等",
+      "stemZh": "哪些措施可以直接降低 S3 的存储成本？（选择两项）",
+      "stemEn": "Which actions directly reduce S3 storage costs? (Select TWO.)",
+      "options": [
+        { "key": "A", "textZh": "对不常访问的数据配置生命周期策略，转入 Standard-IA 等低频层", "textEn": "Use lifecycle policies to move infrequently accessed data to Standard-IA" },
+        { "key": "B", "textZh": "为过期对象配置生命周期删除规则", "textEn": "Add lifecycle expiration rules for outdated objects" },
+        { "key": "C", "textZh": "为所有对象开启版本控制并永久保留每个版本", "textEn": "Version all objects and keep every version forever" },
+        { "key": "D", "textZh": "把所有数据跨区域复制一份", "textEn": "Replicate all data to a second Region" },
+        { "key": "E", "textZh": "为对象关闭静态加密", "textEn": "Disable encryption on the objects" }
+      ],
+      "answerKeys": ["A", "B"],
+      "explanationZh": "生命周期规则把冷却数据转入每 GB 更便宜的低频访问层、并自动删除过期对象，两者都直接减少按 GB 计费的数据量。永久保留所有版本与跨区域复制都会增加存储量；加密本身不改变存储成本。",
+      "explanationEn": "Lifecycle rules move cooled data into cheaper per-GB tiers like Standard-IA and expire outdated objects — both shrink billed storage. Keeping every version forever and cross-Region replication add storage; encryption does not change storage cost.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0303",
+      "domain": "d4",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "核心服务全年 7×24 稳定运行，实例规格固定。长期来看最省钱且容量有保障的购买方式是？",
+      "stemEn": "A core service runs 7×24 all year on a fixed instance size. Over the long run, which purchase gives the best price with guaranteed capacity?",
+      "options": [
+        { "key": "A", "textZh": "全部改用 Spot 实例", "textEn": "Switch entirely to Spot Instances" },
+        { "key": "B", "textZh": "对稳定基线购买预留实例或 Savings Plans，波动部分用按需", "textEn": "Commit the steady baseline with Reserved Instances or Savings Plans; use On-Demand for bursts" },
+        { "key": "C", "textZh": "每天更换实例类型碰运气", "textEn": "Change instance types daily hoping for luck" },
+        { "key": "D", "textZh": "改用更大的实例以减少台数", "textEn": "Use larger instances to reduce count" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "对长期稳定的基线负载，一年或三年期的预留实例/Savings Plans 以承诺换取显著折扣，并保障该容量可用；波动部分按需付费即可。Spot 可被回收，不适合 7×24 核心；换实例类型与加大规格都不带来承诺折扣。",
+      "explanationEn": "A steady baseline is what one- or three-year Reserved Instances/Savings Plans price down in exchange for the commitment, with capacity availability included; bursts stay On-Demand. Spot can be reclaimed and is wrong for 7×24 cores; changing types or upsizing earns no commitment discount.",
+      "docUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0304",
+      "domain": "d4",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "一个内部 API 的调用次数不可预测（有时一天几次，有时每小时几千次），希望不为闲置时间付费、运维最少。合适的方案是？",
+      "stemEn": "An internal API gets unpredictable traffic (a few calls a day, or thousands an hour), and the team wants to pay nothing for idle time with the least operations. What fits?",
+      "options": [
+        { "key": "A", "textZh": "在 EC2 上常驻一个 API 服务", "textEn": "Run a resident API service on EC2" },
+        { "key": "B", "textZh": "用 Lambda 加 API Gateway，按实际调用付费", "textEn": "Use Lambda with API Gateway, paying per invocation" },
+        { "key": "C", "textZh": "买一台预留的大实例承载它", "textEn": "Buy one reserved large instance to host it" },
+        { "key": "D", "textZh": "自建一台负载均衡器分发请求", "textEn": "Build your own load balancer to spread requests" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "Lambda + API Gateway 完全托管、按调用与时长计费：没有流量就没有成本，流量暴涨时自动并发扩展，无需运维任何服务器。常驻实例无论有无流量都在计费；预留实例锁定了成本；自建负载均衡器不解决「按需付费」。",
+      "explanationEn": "Lambda with API Gateway is fully managed and billed per invocation: zero traffic costs nothing, spikes scale automatically, and no server needs operating. A resident instance bills whether or not it is used; a reserved instance locks the cost in; a self-built load balancer does not make anything pay-per-use.",
+      "docUrl": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0305",
+      "domain": "d4",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "简单",
+      "stemZh": "合规要求把审计日志保存 7 年，几乎不会被读取，取回时间允许数小时。应选择哪种存储类别？",
+      "stemEn": "Compliance requires keeping audit logs for 7 years; they are almost never read and retrieval within hours is acceptable. Which S3 storage class fits?",
+      "options": [
+        { "key": "A", "textZh": "S3 Standard", "textEn": "S3 Standard" },
+        { "key": "B", "textZh": "S3 Standard-IA", "textEn": "S3 Standard-IA" },
+        { "key": "C", "textZh": "S3 Glacier Deep Archive", "textEn": "S3 Glacier Deep Archive" },
+        { "key": "D", "textZh": "S3 One Zone-IA", "textEn": "S3 One Zone-IA" }
+      ],
+      "answerKeys": ["C"],
+      "explanationZh": "Glacier Deep Archive 是 S3 最便宜的存储类别，为「几乎不访问、取回可等半天到一天」的长期归档设计，正对 7 年合规留存。Standard 与 Standard-IA 按频繁/低频访问定价，远贵于归档层；One Zone-IA 只存单可用区，不适合合规归档。",
+      "explanationEn": "Glacier Deep Archive is S3's cheapest class, designed for long-term archives that are almost never read and where retrieval within half a day to a day is fine — a match for 7-year compliance retention. Standard and Standard-IA price for frequent or occasional access and cost far more; One Zone-IA keeps a single AZ and is not built for compliance archives.",
+      "docUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0306",
+      "domain": "d4",
+      "type": "multiple",
+      "selectCount": 2,
+      "difficulty": "较难",
+      "stemZh": "要在不牺牲可用性的前提下降低 EC2 总成本，以下哪些组合是合理的？（选择两项）",
+      "stemEn": "Which combinations lower total EC2 cost without hurting availability? (Select TWO.)",
+      "options": [
+        { "key": "A", "textZh": "用 Savings Plans 覆盖稳定的基线用量", "textEn": "Cover the steady baseline usage with Savings Plans" },
+        { "key": "B", "textZh": "让 Auto Scaling 按计划与负载扩缩容量，夜间自动缩容", "textEn": "Let Auto Scaling scale capacity by schedule and load, shrinking at night" },
+        { "key": "C", "textZh": "把所有实例换成最大的实例类型", "textEn": "Replace all instances with the largest type" },
+        { "key": "D", "textZh": "为每一台实例购买专用主机", "textEn": "Buy a Dedicated Host for every instance" },
+        { "key": "E", "textZh": "关闭 CloudWatch 监控以节省费用", "textEn": "Turn off CloudWatch monitoring to save cost" }
+      ],
+      "answerKeys": ["A", "B"],
+      "explanationZh": "Savings Plans 把稳定基线的单价压到最低，Auto Scaling 让容量跟随真实负载、空闲时段自动缩容——两者都不降低可用性。换最大实例类型增加成本；专用主机服务特定许可场景且更贵；关监控省的是小钱，丢的是发现异常的能力。",
+      "explanationEn": "Savings Plans drive the baseline unit price down, and Auto Scaling matches capacity to real load, shrinking when idle — neither hurts availability. The largest instance type raises cost; Dedicated Hosts serve specific licensing needs and cost more; turning off monitoring saves pennies and loses your view of problems.",
+      "docUrl": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0307",
+      "domain": "d4",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "团队在同一个 AWS 账户内工作，想快速按项目拆分本月账单。最直接的做法是？",
+      "stemEn": "A team works inside one AWS account and wants to split this month's bill by project quickly. What is the most direct method?",
+      "options": [
+        { "key": "A", "textZh": "只看月度总账单自行估算", "textEn": "Read the monthly total and estimate by hand" },
+        { "key": "B", "textZh": "给资源打上「项目」成本分配标签，并在 Cost Explorer 里按标签分组", "textEn": "Tag resources with a project cost-allocation tag and group by it in Cost Explorer" },
+        { "key": "C", "textZh": "下载账单 CSV 后人工归类", "textEn": "Download the bill CSV and sort it manually" },
+        { "key": "D", "textZh": "靠资源命名前缀做字符串统计", "textEn": "Count costs by resource-name prefixes" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "成本分配标签激活后，Cost Explorer 可以直接按标签维度筛选与分组，本月各项目的花费一图可读，是账户内分账的标准做法。人工估算与 CSV 手工归类易错且不可持续；命名前缀没有标签结构，也无法直接进账单维度。",
+      "explanationEn": "Once cost-allocation tags are activated, Cost Explorer filters and groups by the tag directly, and each project's spend for the month is one chart away — the standard way to split a shared account. Manual estimates and hand-sorted CSVs drift and do not scale; name prefixes have no tag structure and never become a bill dimension.",
+      "docUrl": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0308",
+      "domain": "d4",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "DynamoDB 表的流量极不可预测：发布日暴涨、平时极低，团队不想做容量规划。应选择哪种容量模式？",
+      "stemEn": "A DynamoDB table's traffic is wildly unpredictable — spikes on release days, near-idle otherwise — and the team wants no capacity planning. Which capacity mode fits?",
+      "options": [
+        { "key": "A", "textZh": "预置容量并手动调整", "textEn": "Provisioned capacity with manual tuning" },
+        { "key": "B", "textZh": "按需容量模式，按请求付费", "textEn": "On-demand capacity mode, paying per request" },
+        { "key": "C", "textZh": "购买预留容量", "textEn": "Buy reserved capacity" },
+        { "key": "D", "textZh": "把数据迁移到 S3", "textEn": "Move the data to S3" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "按需容量模式无需预先指定读写容量，按实际请求计费，瞬时暴涨自动承载——正对不可预测流量与「不想做容量规划」。预置容量要预测负载，预测不准要么被限流要么浪费；预留容量适合可预测的稳定负载；S3 不是键值在线存储。",
+      "explanationEn": "On-demand mode needs no provisioned read/write units: you pay per request and instant spikes are absorbed automatically — exactly unpredictable traffic with no capacity planning. Provisioned capacity requires forecasting, and a wrong forecast means throttling or waste; reserved capacity suits predictable steady loads; S3 is not an online key-value store.",
+      "docUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadWriteCapacityMode.html",
+      "updatedAt": "2026-11-29"
+    }
+  ]
+}

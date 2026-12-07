@@ -1,0 +1,559 @@
+"use client";
+
+// AWS SAA-C03 练习卡 —— 本路由 ToolSpec（id "saa-practice"）的浏览器内实现：
+// 题库、抽题、判定与学习记录全部来自 lib/practice/engine.ts（bank.json：每题带
+// 难度、逐题官方文档链接与整理日期），与首页的「刷题进度」卡共用同一份
+// localStorage 记录（shuatiya.saa.v1），每次变更后广播 "shuatiya:progress"。
+// 「导出学习记录」在点击的瞬间把当前记录生成 JSON 文件（空记录也是合法 JSON），
+// 不再依赖预先生成的 href。冲刺计划与 PDF/Excel 导出按 /api/auth/me 返回的
+// 会员权益放行（后端契约：权益经会话校验）；免费访客看到如实的会员说明。
+// task_start / task_complete / export 事件经 lib/track.ts 上报——首页
+// 「本周完成 N 题」的计数只来自这些真实事件。
+// DOM 契约：根元素带 data-capability/data-operation，每个输入带 data-tool-input，
+// 结果包在 data-tool-output 内，data-state 走 idle → success（无效提交为 error）。
+
+import { useEffect, useState } from "react";
+import {
+  bank,
+  BANK_TOTAL,
+  DOMAIN_LABELS,
+  applyAnswer,
+  buildQueue,
+  downloadRecords,
+  grade,
+  loadRecord,
+  progressTotals,
+  questionById,
+  saveRecord,
+  type PracticeMode,
+  type PracticeQuestion,
+  type PracticeRecord,
+} from "../../lib/practice/engine";
+import {
+  countMemberExport,
+  exportProgressPdf,
+  exportProgressXlsx,
+  fetchMemberEntitlements,
+  memberExportUsedThisMonth,
+} from "../../lib/practice/memberExport";
+import { buildSprintPlan, type SprintPlan } from "../../lib/practice/sprint";
+import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
+import { track } from "../../lib/track";
+
+type Props = { language?: string };
+
+type Verdict = { correct: boolean; correctIdx: number[] };
+
+const EMPTY_RECORD: PracticeRecord = {
+  answered: {},
+  wrong: [],
+  fav: [],
+  streak: { last: "", count: 0 },
+};
+
+export default function SaaPracticeTool({ language = "zh" }: Props) {
+  const t = uiStringsFor(language);
+  const [mode, setMode] = useState<PracticeMode>("sequential");
+  const [domain, setDomain] = useState("all");
+  const [lang, setLang] = useState<"zh" | "en">("zh");
+  const [record, setRecord] = useState<PracticeRecord>(EMPTY_RECORD);
+  const [queue, setQueue] = useState<string[]>([]);
+  const [cursor, setCursor] = useState(0);
+  const [selected, setSelected] = useState<number[]>([]);
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [phase, setPhase] = useState<"idle" | "working" | "success" | "error">("idle");
+  // 会员区（冲刺计划 / PDF·Excel 导出）：unknown = 还没查过会话。
+  const [memberState, setMemberState] = useState<"unknown" | "member" | "anon">("unknown");
+  const [sprintDate, setSprintDate] = useState("");
+  const [sprintPlan, setSprintPlan] = useState<SprintPlan | null>(null);
+  const [sprintMsg, setSprintMsg] = useState("");
+  const [sprintBusy, setSprintBusy] = useState(false);
+  const [exportBusy, setExportBusy] = useState<"" | "pdf" | "xlsx">("");
+  const [exportMsg, setExportMsg] = useState("");
+  const [exportUsed, setExportUsed] = useState(0);
+
+  // 装载本地学习记录（与进度卡共用），损坏或不可用时从零开始，绝不假装有记录。
+  useEffect(() => {
+    setRecord(loadRecord());
+  }, []);
+
+  function commit(next: PracticeRecord) {
+    setRecord(next);
+    saveRecord(next);
+    if (typeof window !== "undefined") window.dispatchEvent(new Event("shuatiya:progress"));
+  }
+
+  // 当前题：顺序/随机/章节/错题队列里游标指向的那道。
+  const current: PracticeQuestion | null =
+    queue.length > 0 && cursor < queue.length ? (questionById(queue[cursor]) ?? null) : null;
+
+  const totals = progressTotals(record, BANK_TOTAL);
+  const accuracy = totals.done > 0 ? Math.round((totals.correct / totals.done) * 100) : null;
+  const bookmarked = current !== null && record.fav.includes(current.id);
+
+  const modeOptions = [
+    { value: "sequential", label: t.modeSequential },
+    { value: "random", label: t.modeRandom },
+    { value: "domain", label: t.modeDomain },
+    { value: "wrong", label: t.modeWrong },
+  ];
+  const domainOptions = [
+    { value: "all", label: t.domainAll },
+    ...bank.domains.map((d) => ({ value: d.id, label: d.label })),
+  ];
+  const langOptions = [
+    { value: "zh", label: t.langZh },
+    { value: "en", label: t.langEn },
+  ];
+
+  function resetRange() {
+    // 换模式或章节后，旧队列作废：下一次「开始刷题/下一题」按新范围重抽。
+    setQueue([]);
+    setCursor(0);
+    setVerdict(null);
+    setSelected([]);
+    setPhase("idle");
+  }
+
+  function handleStart() {
+    setError("");
+    if (queue.length === 0) {
+      const ids = buildQueue(mode, domain, record);
+      if (ids.length === 0) {
+        setVerdict(null);
+        setSelected([]);
+        setPhase("idle");
+        setNotice(t.emptyWrong);
+        return;
+      }
+      setQueue(ids);
+      setCursor(0);
+      track("task_start", { mode, domain });
+    } else {
+      const next = cursor + 1;
+      if (next >= queue.length) {
+        setCursor(0);
+        setNotice(t.sessionDone);
+      } else {
+        setCursor(next);
+        setNotice("");
+      }
+    }
+    setVerdict(null);
+    setSelected([]);
+    setPhase("success");
+  }
+
+  function handleOption(idx: number) {
+    if (current === null || verdict !== null) return;
+    setError("");
+    setSelected((prev) => {
+      if (prev.includes(idx)) return prev.filter((i) => i !== idx);
+      return current.type === "multiple" ? [...prev, idx] : [idx];
+    });
+  }
+
+  function handleSubmit() {
+    if (current === null || verdict !== null) return;
+    if (selected.length === 0) {
+        setError(t.needOption);
+        setPhase("error");
+        track("task_error", { reason: "no_option_selected" });
+        track("tool_job", { outcome: "error", reason: "no_option_selected" });
+        return;
+      }
+    const g = grade(current, selected);
+    const { record: next } = applyAnswer(record, current, selected);
+    commit(next);
+    setVerdict({ correct: g.correct, correctIdx: g.correctIdx });
+    setError("");
+    setPhase("success");
+    track("task_complete", { question: current.id, correct: g.correct });
+    track("tool_job", { outcome: "success", question: current.id });
+  }
+
+  function handleBookmark() {
+    if (current === null) return;
+    const fav = record.fav.includes(current.id)
+      ? record.fav.filter((id) => id !== current.id)
+      : [...record.fav, current.id];
+    commit({ ...record, fav });
+  }
+
+  function handleExport() {
+    // 点击的瞬间用当前记录生成文件：blob 下载同步发生，Chromium 与 WebKit
+    // 都能在点击后立刻拿到 导出学习记录.json（空记录也是合法 JSON 文档）。
+    downloadRecords(record);
+    track("export", { format: "json", tool: "saa-practice" });
+  }
+
+  function handleClear() {
+    commit({ answered: {}, wrong: [], fav: [], streak: { last: "", count: 0 } });
+    setQueue([]);
+    setCursor(0);
+    setVerdict(null);
+    setSelected([]);
+    setSprintPlan(null);
+    setNotice(t.clearDone);
+    setPhase("idle");
+  }
+
+  function handleMemberToggle(open: boolean) {
+    if (open && memberState === "unknown") {
+      fetchMemberEntitlements()
+        .then((ent) => setMemberState(ent && ent.export_per_month > 0 ? "member" : "anon"))
+        .catch(() => setMemberState("anon"));
+    }
+  }
+
+  async function handleSprint() {
+    if (sprintDate === "" || sprintBusy) return;
+    setSprintBusy(true);
+    setSprintMsg(t.sprintChecking);
+    const ent = await fetchMemberEntitlements();
+    setSprintBusy(false);
+    setMemberState(ent && ent.export_per_month > 0 ? "member" : "anon");
+    if (!ent || !ent.sprint_plan) {
+      setSprintMsg(t.sprintMemberOnly);
+      setSprintPlan(null);
+      return;
+    }
+    setSprintMsg("");
+    setSprintPlan(buildSprintPlan(sprintDate, progressTotals(record, BANK_TOTAL).remain));
+  }
+
+  async function runMemberExport(kind: "pdf" | "xlsx") {
+    if (exportBusy !== "") return;
+    setExportBusy(kind);
+    setExportMsg(t.memberExportBusy);
+    const ent = await fetchMemberEntitlements();
+    const isMember = Boolean(ent && ent.export_per_month > 0);
+    setMemberState(isMember ? "member" : "anon");
+    // 免费首发阶段：登录与付费尚未开通，导出文件在访客设备上本地生成，
+    // 无需登录即可使用；每月 20 次的额度人人执行（会员按服务端权益、
+    // 匿名访客按同一额度的本地计数执行）。
+    const monthlyCap = isMember && ent ? ent.export_per_month : 20;
+    const used = memberExportUsedThisMonth();
+    setExportUsed(used);
+    if (used >= monthlyCap) {
+      setExportBusy("");
+      setExportMsg(formatMessage(t.memberExportUsed, { used }));
+      track("task_error", { reason: "export_quota_used" });
+      return;
+    }
+    const result = kind === "pdf" ? await exportProgressPdf() : await exportProgressXlsx();
+    setExportBusy("");
+    if (result.ok) {
+      countMemberExport();
+      setExportUsed(memberExportUsedThisMonth());
+      setExportMsg(formatMessage(t.memberExportDone, { filename: result.filename }));
+      track("export", { format: kind, tool: "saa-practice" });
+    } else {
+      setExportMsg(result.message);
+      track("task_error", { reason: "export_failed" });
+    }
+  }
+
+  return (
+    <section
+      aria-labelledby="saa-tool-title"
+      className="rounded-panel border border-line bg-surface p-group text-foreground"
+      data-capability="saa-practice"
+      data-operation="tool-spec"
+      data-state={phase}
+    >
+      <h2 className="text-heading font-bold" id="saa-tool-title">{t.toolTitle}</h2>
+      <p className="mt-related text-sm text-muted">
+        {formatMessage(t.bankMeta, { count: BANK_TOTAL })} · {t.progressLocalNote}
+      </p>
+
+      <div className="mt-group grid gap-related sm:grid-cols-3">
+        {/* 模式 / 章节 / 语言是真正的单选组（radio chips），不再是 select 里的
+            裸 option：QA 与访客点每个选项都能即时写入选中状态并联动抽题范围。 */}
+        <fieldset className="chip-group" data-tool-input="mode" data-value={mode}>
+          <legend className="field-label">{t.modeLabel}</legend>
+          <div className="chip-row">
+            {modeOptions.map((option) => (
+              <label key={option.value} className="opt" data-selected={mode === option.value}>
+                <input
+                  type="radio"
+                  name="saa-tool-mode"
+                  value={option.value}
+                  checked={mode === option.value}
+                  onChange={() => {
+                    setMode(option.value as PracticeMode);
+                    resetRange();
+                  }}
+                />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset className="chip-group" data-tool-input="domain" data-value={domain}>
+          <legend className="field-label">{t.domainLabel}</legend>
+          <div className="chip-row">
+            {domainOptions.map((option) => (
+              <label key={option.value} className="opt" data-selected={domain === option.value}>
+                <input
+                  type="radio"
+                  name="saa-tool-domain"
+                  value={option.value}
+                  checked={domain === option.value}
+                  onChange={() => {
+                    setDomain(option.value);
+                    resetRange();
+                  }}
+                />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset className="chip-group" data-tool-input="lang" data-value={lang}>
+          <legend className="field-label">{t.langLabel}</legend>
+          <div className="chip-row">
+            {langOptions.map((option) => (
+              <label key={option.value} className="opt" data-selected={lang === option.value}>
+                <input
+                  type="radio"
+                  name="saa-tool-lang"
+                  value={option.value}
+                  checked={lang === option.value}
+                  onChange={() => setLang(option.value as "zh" | "en")}
+                />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <div className="capability-actions mt-group flex flex-wrap items-center gap-related">
+        <button
+          className="btn-primary primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          data-jtbd-action="开始刷题"
+          type="button"
+          onClick={handleStart}
+        >
+          {current === null ? t.startPractice : t.nextQuestion}
+        </button>
+        <button className="quiet-link" type="button" data-export onClick={handleExport}>
+          {t.exportRecords}
+        </button>
+        <button className="quiet-link" type="button" onClick={handleClear}>{t.clearRecords}</button>
+      </div>
+
+      {error !== "" ? (
+        <p className="mt-related rounded-control border border-bad-line bg-bad-soft px-related py-related text-bad-ink" role="alert">
+          {error}
+        </p>
+      ) : notice !== "" ? (
+        <p className="form-status mt-related text-muted" role="status">{notice}</p>
+      ) : null}
+
+      <div className="mt-group" data-tool-output>
+        {current === null ? (
+          <p className="text-muted">{t.idleHint}</p>
+        ) : (
+          <article className="rounded-panel border border-line p-related" data-question-id={current.id}>
+            <p className="text-sm text-muted">
+              {DOMAIN_LABELS[current.domain] ?? current.domain} ·{" "}
+              {current.type === "multiple"
+                ? formatMessage(t.selectCountLabel, { n: current.answerKeys.length })
+                : t.singleLabel}
+              {" · "}{t.difficultyLabel}：{current.difficulty}
+              {verdict === null && selected.length > 0 ? ` · ${formatMessage(t.selectedCount, { n: selected.length })}` : ""}
+            </p>
+            <h3 className="mt-related text-heading font-bold leading-snug">
+              {lang === "zh" ? current.stemZh : current.stemEn}
+            </h3>
+            <div aria-label="本题选项" className="mt-group grid gap-related" role="group">
+              {current.options.map((option, idx) => {
+                const pressed = selected.includes(idx);
+                return (
+                  <button
+                    key={option.key}
+                    type="button"
+                    data-option
+                    aria-pressed={pressed}
+                    disabled={verdict !== null}
+                    onClick={() => handleOption(idx)}
+                    className={`flex items-start gap-related rounded-control border px-related py-related text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                      verdict !== null
+                        ? verdict.correctIdx.includes(idx)
+                          ? "border-ok-line bg-ok-soft text-ok-ink"
+                          : pressed
+                            ? "border-bad-line bg-bad-soft text-bad-ink"
+                            : "border-line bg-surface text-muted"
+                        : pressed
+                          ? "border-accent bg-accent text-on-accent"
+                          : "border-line bg-surface text-foreground hover:border-accent-line"
+                    }`}
+                  >
+                    <span aria-hidden="true" className="font-bold">{option.key}</span>
+                    <span>{lang === "zh" ? option.textZh : option.textEn}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-group flex flex-wrap items-center gap-related">
+              {verdict === null ? (
+                <button className="btn-primary" data-submit type="button" onClick={handleSubmit}>{t.submitAnswer}</button>
+              ) : null}
+              <button
+                className="quiet-link"
+                data-bookmark
+                type="button"
+                aria-pressed={bookmarked}
+                onClick={handleBookmark}
+              >
+                {bookmarked ? t.bookmarked : t.bookmark}
+              </button>
+            </div>
+            {verdict !== null ? (
+              <div aria-live="polite" className="mt-group" data-verdict>
+                <p
+                  className={`inline-flex rounded-control border px-related py-1 font-bold ${
+                    verdict.correct
+                      ? "border-ok-line bg-ok-soft text-ok-ink"
+                      : "border-bad-line bg-bad-soft text-bad-ink"
+                  }`}
+                >
+                  {verdict.correct ? t.verdictCorrect : t.verdictWrong}
+                </p>
+                <p className="mt-related">
+                  {t.correctAnswerLabel}：<strong>{verdict.correctIdx.map((i) => current.options[i]?.key).filter(Boolean).join("、")}</strong>
+                  {current.type === "multiple" ? `（${formatMessage(t.selectCountLabel, { n: current.answerKeys.length })}）` : ""}
+                </p>
+                <p className="form-status mt-related text-muted" role="status">
+                  {formatMessage(t.countedLine, { n: totals.done })}
+                </p>
+                <h4 className="mt-related text-heading font-bold">
+                  {lang === "zh" ? t.analysisTitle : "Explanation"}
+                </h4>
+                <p className="mt-related" lang={lang === "en" ? "en" : undefined}>
+                  {lang === "zh" ? current.explanationZh : current.explanationEn}
+                </p>
+                <p className="mt-related text-sm">
+                  <span>{formatMessage(t.sourceLine, { date: current.updatedAt })}</span>
+                  {" · "}
+                  <a href={current.docUrl} rel="nofollow noopener" target="_blank">{t.officialDoc}</a>
+                </p>
+              </div>
+            ) : null}
+          </article>
+        )}
+      </div>
+
+      {/* 会员区：冲刺计划与 PDF/Excel 导出按 /api/auth/me 的权益放行，收在折叠里。 */}
+      <details className="member-zone mt-group" onToggle={(event) => handleMemberToggle(event.currentTarget.open)}>
+        <summary>{t.memberZoneSummary}</summary>
+        <div className="member-grid mt-related grid gap-related sm:grid-cols-2">
+          <div className="rounded-control border border-line px-related py-related">
+            <h3 className="text-heading font-bold">{t.sprintHeading}</h3>
+            <p className="text-sm text-muted">{t.sprintHint}</p>
+            <div className="form-field mt-related">
+              <label className="field-label" htmlFor="saa-sprint-date">{t.sprintDateLabel}</label>
+              <input
+                className="field-input"
+                id="saa-sprint-date"
+                type="date"
+                data-tool-input="sprint-date"
+                value={sprintDate}
+                onChange={(event) => setSprintDate(event.target.value)}
+              />
+            </div>
+            <div className="mt-related">
+              <button className="toggle-btn" type="button" disabled={sprintBusy} onClick={handleSprint}>
+                {sprintBusy ? t.sprintChecking : t.sprintBuild}
+              </button>
+            </div>
+            {sprintMsg !== "" ? (
+              <p className="form-status mt-related text-muted" role="status">
+                {sprintMsg}
+                {sprintMsg === t.sprintMemberOnly ? (
+                  <>
+                    {" "}
+                    <a href="/pricing/">{t.planVip}</a>
+                  </>
+                ) : null}
+              </p>
+            ) : null}
+            {sprintPlan !== null ? (
+              <div className="mt-related" data-sprint-plan>
+                <p className="text-sm">{sprintPlan.note}</p>
+                {sprintPlan.schedule.length > 0 ? (
+                  <div className="table-scroll mt-related">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">{t.sprintDateHead}</th>
+                          <th scope="col">{t.sprintQuotaHead}</th>
+                          <th scope="col">{t.sprintLeftLabel}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sprintPlan.schedule.map((day) => (
+                          <tr key={day.date}>
+                            <td>{day.date}</td>
+                            <td>{day.quota}</td>
+                            <td>{day.questionsLeftAfter}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+          <div className="rounded-control border border-line px-related py-related">
+            <h3 className="text-heading font-bold">{t.memberExportHeading}</h3>
+            <p className="text-sm text-muted">{t.memberExportNote}</p>
+            <div className="mt-related flex flex-wrap gap-related">
+              <button className="toggle-btn" type="button" disabled={exportBusy !== ""} onClick={() => runMemberExport("pdf")}>
+                {exportBusy === "pdf" ? t.memberExportBusy : t.memberExportPdf}
+              </button>
+              <button className="toggle-btn" type="button" disabled={exportBusy !== ""} onClick={() => runMemberExport("xlsx")}>
+                {exportBusy === "xlsx" ? t.memberExportBusy : t.memberExportXlsx}
+              </button>
+            </div>
+            {exportUsed > 0 ? (
+              <p className="text-sm text-muted mt-related">{formatMessage(t.memberExportUsed, { used: exportUsed })}</p>
+            ) : null}
+            {memberState === "anon" ? (
+              <p className="form-status mt-related text-muted" role="status">{t.memberExportNeed}</p>
+            ) : null}
+            {exportMsg !== "" ? (
+              <p className="form-status mt-related text-muted" role="status">{exportMsg}</p>
+            ) : null}
+          </div>
+        </div>
+      </details>
+
+      <dl className="mt-group grid grid-cols-2 gap-related sm:grid-cols-4" data-tool-stats>
+        <div className="rounded-control border border-line px-related py-related">
+          <dt className="text-sm text-muted">{t.statsDone}</dt>
+          <dd className="text-heading font-bold">{totals.done}</dd>
+        </div>
+        {accuracy !== null ? (
+          <div className="rounded-control border border-line px-related py-related">
+            <dt className="text-sm text-muted">{t.statsAccuracy}</dt>
+            <dd className="text-heading font-bold">{accuracy}%</dd>
+          </div>
+        ) : null}
+        <div className="rounded-control border border-line px-related py-related">
+          <dt className="text-sm text-muted">{t.statsWrongBook}</dt>
+          <dd className="text-heading font-bold">{totals.wrong}</dd>
+        </div>
+        <div className="rounded-control border border-line px-related py-related">
+          <dt className="text-sm text-muted">{t.statsStreak}</dt>
+          <dd className="text-heading font-bold">{totals.streakDays} {t.statsStreakUnit}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}

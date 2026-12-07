@@ -1,0 +1,54 @@
+{
+  "title": "刷题呀使用条款 - 刷题呀",
+  "description": "使用刷题呀即表示接受本条款：服务按现状免费提供，题目仅供备考学习参考，本站与 Amazon Web Services 无隶属关系。",
+  "updated": "2026-11-30",
+  "h1": "使用条款",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "服务说明",
+      "body": "刷题呀是一个独立运营的备考练习工具，目前免登录、免费提供。你按所选考试逐题作答，系统即时判定对错并给出解析，学习记录保存在你的浏览器本地。服务按「现状」提供，功能可能随版本调整。"
+    },
+    {
+      "id": "independence",
+      "title": "独立性与商标",
+      "body": "刷题呀是独立网站，与 Amazon Web Services（AWS）或 Amazon 没有任何隶属、合作或官方认证关系。AWS Certified Solutions Architect – Associate 等考试名称和相关商标归其权利人所有，本站仅在描述考试这一含义上使用这些名称。"
+    },
+    {
+      "id": "content",
+      "title": "题目内容",
+      "body": "题库由本站管理员整理导入，题目与解析仅供备考学习参考，不构成任何官方考试材料，也不保证与真实考试题目一致。发现题目有误时，欢迎通过[联系页](/contact/)纠错，我们会核对后更新题库。"
+    },
+    {
+      "id": "accounts-payment",
+      "title": "账号与付费",
+      "body": "当前登录与付费入口均未开放，游客数据存于本地设备。待会员购买开放后，相关的计费、取消与退款条款会更新到本页。"
+    },
+    {
+      "id": "liability",
+      "title": "责任限制",
+      "body": "对于因使用或无法使用本站造成的直接或间接损失（包括考试结果、备考安排），本站不承担责任。请以 AWS 官方发布的考试指南与报名信息为准安排考试。"
+    },
+    {
+      "id": "changes",
+      "title": "条款变更",
+      "body": "本条款可能随服务更新而修改，修改后在本页发布并更新日期。继续使用即视为接受当时生效的版本。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "刷题呀使用条款",
+    "publisher": {
+      "@type": "Organization",
+      "name": "刷题呀"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "刷题呀"
+    },
+    "mainEntityOfPage": "https://site.example/terms/"
+  }
+}

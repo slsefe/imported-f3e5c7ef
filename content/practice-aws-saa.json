@@ -1,0 +1,258 @@
+{
+  "title": "AWS SAA-C03 刷题练习 - 刷题呀",
+  "description": "刷题呀提供 AWS SAA-C03 刷题练习：单选与多选逐题作答，中文或英文解析，错题自动标记，进度保存在本地，免登录免费可用。会员功能即将开放。",
+  "updated": "2026-11-29",
+  "h1": "AWS SAA-C03 刷题练习",
+  "heroText": "这是刷题呀为 AWS SAA-C03 认证考试准备的第一套题库。按顺序、随机、按领域或错题范围抽题，单选和多选逐题作答，提交后立即判定对错并给出中文或英文解析。免登录即可开始，作答记录保存在你自己的浏览器里。",
+  "ctas": [
+    {
+      "label": "开始刷 SAA 题",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "查看价格",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "exam-overview",
+      "title": "考试概况",
+      "body": "练习前先对齐考情。以下数字来自 AWS 官方认证页 [AWS Certified Solutions Architect – Associate](https://aws.amazon.com/certification/certified-solutions-architect-associate/)。",
+      "table": {
+        "caption": "SAA-C03 考试官方参数",
+        "columns": [
+          "项目",
+          "官方说明"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "题量与时长",
+              "65 题，130 分钟"
+            ],
+            "status": "working",
+            "recordKey": "saa-exam-format",
+            "evidenceRefs": [
+              "ev_149"
+            ],
+            "observedAt": "2026-11-29",
+            "sourceUrl": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+          },
+          {
+            "cells": [
+              "题型",
+              "单选题与多选题（多选需选两个及以上答案）"
+            ],
+            "status": "working",
+            "recordKey": "saa-question-types",
+            "evidenceRefs": [
+              "ev_149",
+              "ev_150"
+            ],
+            "observedAt": "2026-11-29",
+            "sourceUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+          },
+          {
+            "cells": [
+              "费用",
+              "150 美元"
+            ],
+            "status": "working",
+            "recordKey": "saa-exam-cost",
+            "evidenceRefs": [
+              "ev_149"
+            ],
+            "observedAt": "2026-11-29",
+            "sourceUrl": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+          },
+          {
+            "cells": [
+              "官方考试语言",
+              "含简体中文、繁体中文在内的多种语言"
+            ],
+            "status": "working",
+            "recordKey": "saa-exam-languages",
+            "evidenceRefs": [
+              "ev_149"
+            ],
+            "observedAt": "2026-11-29",
+            "sourceUrl": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+          },
+          {
+            "cells": [
+              "面向人群",
+              "建议有一年左右 AWS 云架构设计实践经验"
+            ],
+            "status": "working",
+            "recordKey": "saa-target-candidate",
+            "evidenceRefs": [
+              "ev_150"
+            ],
+            "observedAt": "2026-11-29",
+            "sourceUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+          }
+        ],
+        "lastCheckedAt": "2026-11-29"
+      }
+    },
+    {
+      "id": "exam-domains",
+      "title": "四大考核领域",
+      "body": "官方考试指南把 SAA-C03 的内容划成四个领域，本站题库按同样的划分组织章节练习，方便你对薄弱领域加练。各领域的官方权重与范围说明见 [AWS 官方考试指南（PDF）](https://awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Exam-Guide.pdf)。",
+      "items": [
+        {
+          "title": "安全架构设计",
+          "body": "权限、加密与合规，是官方指南的第一个领域，也是练习里最常见的考点。"
+        },
+        {
+          "title": "高可用架构设计",
+          "body": "备份、容灾与故障恢复方案的选择，练习题常让你在多种方案里比出最合适的一个。"
+        },
+        {
+          "title": "高性能架构设计",
+          "body": "计算、存储与数据库的选型和扩展，题干往往给一个性能瓶颈场景。"
+        },
+        {
+          "title": "成本优化架构设计",
+          "body": "在满足需求的前提下压低成本，是 AWS 架构师考试的鲜明特色。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-practice",
+      "title": "怎么刷",
+      "body": "打开练习，选一个出题范围就开始作答，每一步都有明确的结果反馈。",
+      "steps": [
+        {
+          "title": "选范围",
+          "body": "按顺序、随机、按四大领域或只刷错题。首次建议顺序刷，之后用错题复刷补弱项。"
+        },
+        {
+          "title": "逐题作答",
+          "body": "单选题点一个选项，多选题按题干要求的个数选。和真实考试同一种题型。"
+        },
+        {
+          "title": "看判定与解析",
+          "body": "提交后立即判对错，每题配中文或英文解析，说明为什么选它、干扰项错在哪。"
+        },
+        {
+          "title": "标记与收藏",
+          "body": "答错的题自动进错题本，重要题可手动收藏，随时回头重刷。"
+        },
+        {
+          "title": "看进度",
+          "body": "进度统计页汇总已刷题数、正确率、连续打卡天数，学习记录可导出为 JSON 文件。"
+        }
+      ]
+    },
+    {
+      "id": "progress-and-local",
+      "title": "进度统计与错题本",
+      "body": "免登录即可刷题，所有记录存在你自己的设备里，不上传服务器，也不需要账号。刷题打卡天数、各领域正确率、错题本和收藏都在进度统计里一目了然，连续打卡帮你把备考节奏保持下去。想换设备或留一份备份，把学习记录导出成 JSON 文件即可。更多说明见 [Cookie 与本地存储说明](/cookies/)。"
+    },
+    {
+      "id": "bilingual",
+      "title": "题干英文，解析双语",
+      "body": "真实考试以英文题干为主，所以题库保留英文题干训练阅读；解析用中文或英文，看懂考点比翻译题干更重要。官方考试本身也提供简体中文版本，两种语言都要适应的考生可以对照练。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "这个练习平台和面试题单类网站有什么不同？",
+      "answer": "面试鸭、牛客这类平台以公司真题、面试题单和算法面试为主，面向求职笔试。刷题呀专注 IT 认证考试，首期是 AWS SAA-C03，题目按认证考试大纲组织，每题带考点解析。"
+    },
+    {
+      "question": "需要注册登录吗？",
+      "answer": "不需要。打开页面就能答题，没有手机号或邮箱门槛；将来会员开通后，登录也只在你需要跨设备同步记录时才用到。"
+    },
+    {
+      "question": "刷题要花钱吗？",
+      "answer": "练习本身免费。站内会员套餐涉及跨设备同步等增值能力，目前显示即将开放，开通后会在价格页公布。"
+    },
+    {
+      "question": "SAA-C03 考试及格分是多少？",
+      "answer": "官方采用 100–1000 的评分区间，及格线为 720 分。考试共 65 题、130 分钟，费用 150 美元，可在考点或线上监考两种方式里选。"
+    },
+    {
+      "question": "换一台电脑还能接着刷吗？",
+      "answer": "目前记录保存在当前浏览器里，换设备不会自动跟随。会员的跨设备同步开通后可用；在那之前，用导出的 JSON 文件备份你的学习记录即可。"
+    },
+    {
+      "question": "题库会覆盖其他认证吗？",
+      "answer": "会。刷题呀按考试划分题库，首期上线 AWS SAA-C03，后续逐步增加云计算方向的其他认证考试。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "applicationCategory": "EducationalApplication",
+        "description": "AWS SAA-C03 刷题练习：单选多选逐题作答，中文或英文解析，错题标记、收藏与进度统计保存在本地浏览器。",
+        "name": "刷题呀",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY"
+        },
+        "operatingSystem": "Web"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "面试鸭、牛客这类平台以公司真题、面试题单和算法面试为主，面向求职笔试。刷题呀专注 IT 认证考试，题目按认证考试大纲组织，每题带考点解析。"
+            },
+            "name": "这个练习平台和面试题单类网站有什么不同？"
+          },
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。打开页面就能答题，没有手机号或邮箱门槛；登录仅在未来跨设备同步时使用。"
+            },
+            "name": "需要注册登录吗？"
+          },
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "练习本身免费。会员套餐目前显示即将开放。"
+            },
+            "name": "刷题要花钱吗？"
+          },
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "100–1000 评分区间，及格线 720 分；65 题、130 分钟，费用 150 美元。"
+            },
+            "name": "SAA-C03 考试及格分是多少？"
+          },
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "记录在当前浏览器本地，换设备可用导出的 JSON 文件备份；跨设备同步开通后可用。"
+            },
+            "name": "换一台电脑还能接着刷吗？"
+          },
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "会。按考试划分题库，首期 AWS SAA-C03，后续增加其他云计算认证。"
+            },
+            "name": "题库会覆盖其他认证吗？"
+          }
+        ]
+      }
+    ]
+  }
+}

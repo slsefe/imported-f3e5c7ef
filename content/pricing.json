@@ -1,0 +1,185 @@
+{
+  "title": "刷题打卡工具 价格 - 刷题呀",
+  "description": "刷题呀免登录即可免费刷全部题库；会员计划（云端同步 3 台设备、冲刺计划、每月 20 次 PDF/Excel 导出）；购买入口即将开放，开放后本页第一时间公布价格与权益。",
+  "updated": "2026-11-29",
+  "h1": "价格",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "先免费开始刷题",
+      "href": "/practice/aws-saa/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "两个计划",
+      "body": "免费现在就能用；会员在购买入口开放后上线，权益以下面这张对比表为准。",
+      "items": [
+        {
+          "title": "免费",
+          "body": "适合所有开始备考的人：免登录逐题作答，解析中英文对照，作答记录、错题标记、收藏与刷题进度都保存在你自己的浏览器里，学习记录随时导出 JSON 文件，没有次数限制。现在就可使用。"
+        },
+        {
+          "title": "会员",
+          "body": "适合换设备刷题、想把学习记录留档的人：学习记录在最多 3 台设备间云端同步，冲刺计划按你填的面试日期把剩余题量按日倒排，进度与错题清单每月可导出 20 次 PDF 或 Excel 文件，换机自动备份不丢记录。价格见上方会员卡片；购买入口即将开放。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "免费版与会员的差别",
+      "body": "刷题、判分、解析、错题本与收藏完全一样；差别在同步、冲刺计划、导出格式与备份。",
+      "table": {
+        "caption": "免费版与会员对比",
+        "columns": [
+          "功能",
+          "免费版",
+          "会员"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "题库、解析与刷题顺序练习",
+              "免登录可用",
+              "相同"
+            ]
+          },
+          {
+            "cells": [
+              "章节练习与错题复刷",
+              "可用",
+              "可用"
+            ]
+          },
+          {
+            "cells": [
+              "学习记录存放",
+              "本机浏览器",
+              "云端同步，最多 3 台设备进度一致"
+            ]
+          },
+          {
+            "cells": [
+              "冲刺计划（按面试日期倒排题量）",
+              "不包含",
+              "包含"
+            ]
+          },
+          {
+            "cells": [
+              "进度与错题清单导出",
+              "JSON 文件，本机随时导出",
+              "PDF / Excel，每月 20 次"
+            ]
+          },
+          {
+            "cells": [
+              "换机时",
+              "手动导出 JSON 备份",
+              "自动备份，记录跟人走"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "关于付费的常见问题",
+      "body": "这里回答付款相关的问题。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "会员什么时候开放购买？",
+      "answer": "现在页面上的会员套餐都标注「即将开放」。购买入口一旦开通，这一页会第一时间更新支付方式和开通步骤，你也可以通过[联系页](/contact/)留言，开通后我们会优先回复提交过留言的访客。"
+    },
+    {
+      "question": "免费版会一直免费吗？",
+      "answer": "会。[免登录刷题](/practice/aws-saa/)、查看解析、错题标记、收藏和刷题进度这些功能不收任何费用，也不要求注册账号。会员增加的是云端同步、冲刺计划、PDF/Excel 导出和自动备份这四类本机做不到或做不便的事。"
+    },
+    {
+      "question": "年付是怎么计费的？",
+      "answer": "会员月付 12 元/月；年付一次性支付 96 元，折合每月 8 元，比按月付费省 33%。支付开通时不会再有其他费用，具体以开通当时页面上标出的数字为准。"
+    },
+    {
+      "question": "买了之后能退款吗？",
+      "answer": "购买入口开放时，退款与取消的条款会写进[使用条款](/terms/)并在这一页链接出来，下单前你可以先读到，再决定是否付款。现在还没有任何扣款发生。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "刷题呀 会员",
+        "description": "AWS SAA 刷题学习记录的云端同步（最多 3 台设备）、冲刺计划、每月 20 次 PDF/Excel 导出与自动备份服务。",
+        "brand": {
+          "@type": "Brand",
+          "name": "刷题呀"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "12",
+            "priceCurrency": "CNY",
+            "availability": "https://schema.org/PreOrder"
+          },
+          {
+            "@type": "Offer",
+            "price": "96",
+            "priceCurrency": "CNY",
+            "availability": "https://schema.org/PreOrder"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "价格",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "会员什么时候开放购买？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "购买入口一旦开通，这一页会第一时间更新支付方式和开通步骤。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "免费版会一直免费吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "会。免登录刷题、查看解析、错题标记、收藏和刷题进度不收任何费用。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "年付是怎么计费的？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "会员月付 12 元/月；年付一次性支付 96 元，折合每月 8 元，比按月付费省 33%。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

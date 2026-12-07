@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29T15:00:37.485Z",
+  "assets": {
+    "/images/account-two-devices.jpg": {
+      "path": "/images/account-two-devices.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "俯视木桌：两个人分别在两台笔记本电脑上打字，中间放着一本带笔的笔记本和一杯咖啡。",
+      "subjectTags": [
+        "laptops",
+        "desk",
+        "top-view",
+        "notebook",
+        "coffee",
+        "collaboration"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:00:37.485Z",
+      "sourceEtag": "3655926a15a53695da917dec6ad11ff3"
+    },
+    "/images/calendar-progress.jpg": {
+      "path": "/images/calendar-progress.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "浅色桌面上摆放着一本封面印有“2025”和抽象图案的日程本，旁边有陶盆多肉植物和一杯咖啡，俯拍视角。",
+      "subjectTags": [
+        "planner",
+        "2025",
+        "calendar",
+        "coffee",
+        "succulent",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:00:37.485Z",
+      "sourceEtag": "12bb422f820cbed2cb9057946671abab"
+    },
+    "/images/checklist-notebook.jpg": {
+      "path": "/images/checklist-notebook.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "一只戴手表的手握笔在摊开的笔记本上书写，页面上是手写待办清单和勾选框，背景为床单，浅景深。",
+      "subjectTags": [
+        "notebook",
+        "checklist",
+        "handwriting",
+        "planning",
+        "pen",
+        "closeup"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:00:37.485Z",
+      "sourceEtag": "07d905ec80bbbd110575c5ea478e8880"
+    },
+    "/images/contact-letter.jpg": {
+      "path": "/images/contact-letter.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "特写画面：一只手握黑色钢笔在毛边米色纸上写字，纸面已有几行手写文字，背景为灰色桌面。",
+      "subjectTags": [
+        "hand",
+        "pen",
+        "handwriting",
+        "paper",
+        "writing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:00:37.485Z",
+      "sourceEtag": "05ee84ff88ccf7a36319c6448163fdcc"
+    },
+    "/images/desk-study-planner.jpg": {
+      "path": "/images/desk-study-planner.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "昏暗俯拍的书桌场景，咖啡杯、笔筒和印有彩色斑点图案的笔记本，封面写着“BIG PLANS”。",
+      "subjectTags": [
+        "desk",
+        "coffee",
+        "notebook",
+        "stationery",
+        "dark",
+        "planner"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:00:37.485Z",
+      "sourceEtag": "6d582270e43bbccd5dab829fbe186284"
+    },
+    "/images/hero-night-code.jpg": {
+      "path": "/images/hero-night-code.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "深色房间里的一张书桌，显示器上显示代码编辑器，旁边有键盘、鼠标、台灯和一台播放视频的笔记本电脑，画面昏暗。",
+      "subjectTags": [
+        "coding",
+        "night",
+        "desk",
+        "monitor",
+        "keyboard",
+        "lamp"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:00:37.485Z",
+      "sourceEtag": "ffba3518208a7d7191aa91c38ce946c8"
+    },
+    "/images/login-devices.jpg": {
+      "path": "/images/login-devices.jpg",
+      "width": 1040,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "昏暗环境中，一人在笔记本电脑上打字，旁边另一屏幕显示交易图表，桌面还有两台亮着屏幕的手机。",
+      "subjectTags": [
+        "laptop",
+        "smartphone",
+        "trading",
+        "charts",
+        "dark-room",
+        "typing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:00:37.485Z",
+      "sourceEtag": "4556b268815facd9a734e6eed33b6c64"
+    },
+    "/images/pricing-desk.jpg": {
+      "path": "/images/pricing-desk.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "木桌上并排放着一台打开的笔记本电脑和一部手机，两者屏幕均显示相同的X标志，旁边有一副耳机和一个音箱。",
+      "subjectTags": [
+        "laptop",
+        "smartphone",
+        "desk",
+        "wooden-table",
+        "x-logo"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T15:00:37.485Z",
+      "sourceEtag": "9172f1fa921f3cd44e0beebc9f58c0ec"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-29T15:00:37.485Z"
+  }
+}
