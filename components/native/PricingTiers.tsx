@@ -11,7 +11,10 @@ type Props = { language?: string; freeCtaLabel?: string; freeCtaHref?: string };
 // 12 元/月 and the annual plan at 8× monthly = 96 元/年 (≈8 元/月, −33%), so
 // the yearly view's big figure is the 8 元/月 equivalent with the 12 元/月
 // monthly price struck beside it and the 96 元 yearly total in the note.
-// Every line in a tier card is left-aligned (one alignment per component).
+// Each price figure appears once: the big 8 元/月, the 月付 12 元/月 aside,
+// and the note carries only 省 33% + 按年计费 96 元 (no second 8 元/月, and
+// the FAQ below repeats no figures). Every line is left-aligned (one
+// alignment per component).
 export default function PricingTiers({ language = "zh", freeCtaLabel, freeCtaHref = "/practice/aws-saa/" }: Props) {
   const t = uiStringsFor(language);
   const [annual, setAnnual] = useState(true);
@@ -61,7 +64,7 @@ export default function PricingTiers({ language = "zh", freeCtaLabel, freeCtaHre
           </p>
           <p className="price-note">
             {annual
-              ? `${formatMessage(t.monthlyEquivalent, { price: "8 元" })}，${formatMessage(t.savePct, { pct: 33 })}，${formatMessage(t.billedYearly, { price: "96 元" })}`
+              ? `${formatMessage(t.savePct, { pct: 33 })}，${formatMessage(t.billedYearly, { price: "96 元" })}`
               : t.monthlyNoLock}
           </p>
           <ul className="tier-list">

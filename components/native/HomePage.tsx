@@ -9,7 +9,6 @@ import { bank } from "../../lib/practice/engine";
 import { SaaProgress } from "../site/SaaProgress";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { FaqList, GalleryBand, PageUpdated, SectionBlock, renderInline } from "../site/Sections";
-import ContactForm from "../site/ContactForm";
 import SaaPracticeTool from "./SaaPracticeTool";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
@@ -59,12 +58,6 @@ export default function HomePage({ route, content, config }: Props) {
                 <h2 id={`sec-${section.id}-title`}>{section.title}</h2>
                 {section.body ? <p className="section-body">{renderInline(section.body)}</p> : null}
                 <FaqList items={content.faq} titleId="home-faq" />
-              </section>
-            ) : section.id === "feedback" ? (
-              <section key={section.id} className="section" id={section.id} aria-labelledby={`sec-${section.id}-title`}>
-                <h2 id={`sec-${section.id}-title`}>{section.title}</h2>
-                {section.body ? <p className="section-body">{renderInline(section.body)}</p> : null}
-                <ContactForm language={config.language} path={route.path} toolSurface={false} />
               </section>
             ) : (
               <SectionBlock

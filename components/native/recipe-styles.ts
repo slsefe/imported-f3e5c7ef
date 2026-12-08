@@ -92,7 +92,7 @@ main{display:block;padding-bottom:var(--space-8)}
 .split-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-6);align-items:start}
 .even-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6);align-items:start}
 .lead{font-size:17px;line-height:1.85;color:var(--text-dim);margin:0 0 var(--space-5)}
-.prose{max-width:36em}
+.prose{max-width:48em}
 .prose p{margin:0 0 var(--space-4)}
 .prose ul,.prose ol{margin:0 0 var(--space-4);padding-left:20px}
 .prose li{margin-bottom:6px}
@@ -227,6 +227,10 @@ main{display:block;padding-bottom:var(--space-8)}
 .verdict,.analysis{animation:verdict-in 240ms ease-out}
 /* ---------- items / steps ---------- */
 .items-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+/* The pricing page's two audience paragraphs are its only long prose: one
+   full-measure column keeps them at 45–75 characters a line (design floor). */
+#plans .items-grid{grid-template-columns:1fr}
+#plans .item{max-width:48em}
 .item{background:var(--surface);border-radius:var(--radius-m);padding:var(--space-5)}
 .item-title{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:700;margin:0 0 8px}
 .item-mark{width:10px;height:10px;border-radius:3px;background:var(--accent);flex:none;transform:translateY(-1px)}
@@ -279,7 +283,7 @@ figure.media figcaption{font-size:13px;color:var(--text-faint);margin-top:8px;li
 .tier-list li{position:relative;padding-left:28px;color:var(--text-dim);line-height:1.65;font-size:15px}
 .tier-list li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:4px;border:1px solid var(--edge-strong);background:var(--accent-soft)}
 .tier-list li.no::before{background:transparent;border-color:var(--line)}
-.coming-soon{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:12px 16px;font-size:14px;font-weight:700;text-align:center}
+.coming-soon{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:12px 16px;font-size:14px;font-weight:700}
 /* ---------- contact ---------- */
 .contact-form{display:grid;gap:var(--space-4);max-width:640px}
 .form-field{display:grid;gap:6px}
@@ -311,7 +315,7 @@ textarea.field-input{min-height:140px;resize:vertical;line-height:1.7}
 .opt input[type=radio]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* ---------- legal ---------- */
 .doc-meta{font-size:13px;color:var(--text-faint);margin:0 0 var(--space-5)}
-.legal-body{max-width:36em}
+.legal-body{max-width:48em}
 .legal-body h2{margin-top:var(--space-6);font-size:20px}
 .legal-body p,.legal-body li{color:var(--text-dim);line-height:1.85}
 .legal-body a{color:var(--accent)}
@@ -340,7 +344,7 @@ textarea.field-input{min-height:140px;resize:vertical;line-height:1.7}
 /* ---------- appended: chrome extras, progress, domains, contact, legal ---------- */
 .page{padding:clamp(44px,6vw,76px) 0 clamp(64px,8vw,104px)}
 .col-wide{min-width:0}
-.section-body{max-width:38em;color:var(--text-dim);line-height:1.85;margin:0 0 var(--space-5)}
+.section-body{max-width:48em;color:var(--text-dim);line-height:1.85;margin:0 0 var(--space-5)}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:60;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:0 0 var(--radius-s) 0;font-weight:700}
 .skip-link:focus{left:0}
 .is-idle{opacity:.55}
@@ -426,7 +430,7 @@ textarea.field-input{min-height:140px;resize:vertical;line-height:1.7}
 .home-hero-head{grid-column:1;grid-row:1}
 .home-hero-side{grid-column:2;grid-row:1}
 .home-hero-tool{grid-column:1/-1;grid-row:2;min-width:0}
-.home-intro{margin-top:var(--space-5);max-width:38em}
+.home-intro{margin-top:var(--space-5);max-width:48em}
 @media (max-width:960px){
   .home-hero{display:flex;flex-direction:column}
   .home-hero-head{order:1}
