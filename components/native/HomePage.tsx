@@ -41,7 +41,7 @@ export default function HomePage({ route, content, config }: Props) {
             <div className="home-hero-side">
               <SaaProgress language={config.language} />
             </div>
-            <div className="home-hero-tool">
+            <div className="home-hero-tool" id="tool">
               <SaaPracticeTool language={config.language} />
             </div>
           </div>
@@ -90,6 +90,11 @@ export default function HomePage({ route, content, config }: Props) {
               />
             ),
           )}
+          {/* closing section: end the page where the visitor starts */}
+          <section className="section closing-cta" aria-label={t.closingTitle}>
+            <p className="closing-line" id="closing-cta-title">{t.closingLine}</p>
+            <a className="btn-primary" href="#tool">{t.closingAction}</a>
+          </section>
           {content.updated ? <PageUpdated date={content.updated} /> : null}
         </div>
       </main>
