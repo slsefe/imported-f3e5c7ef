@@ -455,4 +455,34 @@ main p a,main li a,main dd a,main td a,main dt a,main figcaption a{text-decorati
 .gallery-grid:has(> figure:only-child){grid-template-columns:1fr}
 /* the page's last-updated line, muted like the bank note */
 .page-updated{font-size:13px;color:var(--text-faint);margin:var(--space-5) 0 0;line-height:1.7}
+/* closing section: one line + the tool's own verb, back into the card */
+.closing-cta{margin-top:var(--space-7);display:flex;align-items:center;gap:var(--space-5);flex-wrap:wrap}
+.closing-line{margin:0;font-size:18px;font-weight:700;color:var(--text)}
+.closing-cta .btn-primary{min-height:52px;padding-inline:var(--space-7);font-size:16px}
+/* the sticky header must not cover the anchored card */
+#tool{scroll-margin-top:84px}
+/* "更多选项" fold: rarely used controls (清除本地记录, 会员权益) collapse so
+   the first screen shows only inputs, start and export */
+.more-options{margin-top:var(--space-4)}
+.more-options summary{
+  cursor:pointer;color:var(--text-dim);font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;gap:8px;padding:10px 0;list-style:none;
+}
+.more-options summary::-webkit-details-marker{display:none}
+.more-options summary::before{content:"▸";color:var(--accent);font-size:12px}
+.more-options[open] summary::before{content:"▾";color:var(--accent);font-size:12px}
+.more-options summary:hover{color:var(--accent)}
+.more-clear{margin-top:var(--space-2)}
+.more-options .member-zone{margin-top:var(--space-3)}
+/* first-screen fit (1440x900): compact the hero progress card and tighten the
+   hero gap so the tool's loop (controls → start → result → export) ends above
+   the fold instead of spilling past 900px */
+.home-hero{row-gap:var(--space-4)}
+.status-strip{padding:var(--space-4)}
+.strip-title{margin:0 0 var(--space-3)}
+.meter{height:8px;margin-bottom:var(--space-2)}
+.meter-line{margin:0 0 var(--space-3)}
+.stat{padding:8px 10px}
+.stat-num{font-size:20px}
+.strip-note{margin:var(--space-2) 0 0;font-size:12px}
 `;

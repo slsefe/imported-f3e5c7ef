@@ -155,6 +155,11 @@ const primary = {
   tierVip5: "自动备份，换机不丢",
   faqTitle: "常见问题",
   galleryLabel: "备考日常",
+  // the fold for rarely used tool controls + homepage closing section
+  moreOptions: "更多选项",
+  closingTitle: "现在就开始",
+  closingLine: "题库和打法都讲完了——卡片就在上面，选好模式就地开刷。",
+  closingAction: "开始刷题",
   // legal pages
   lastUpdated: "最后更新",
   backToPractice: "回去刷题",

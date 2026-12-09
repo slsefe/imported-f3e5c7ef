@@ -343,7 +343,6 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
         <button className="quiet-link" type="button" data-export onClick={handleExport}>
           {t.exportRecords}
         </button>
-        <button className="quiet-link" type="button" onClick={handleClear}>{t.clearRecords}</button>
       </div>
 
       {error !== "" ? (
@@ -448,9 +447,13 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
         )}
       </div>
 
-      {/* 会员区：冲刺计划与 PDF/Excel 导出按 /api/auth/me 的权益放行，收在折叠里。 */}
-      <details className="member-zone mt-group" onToggle={(event) => handleMemberToggle(event.currentTarget.open)}>
-        <summary>{t.memberZoneSummary}</summary>
+      {/* 更多选项：清除本地记录与会员权益收进同一个折叠，首屏只留输入、开始与导出。 */}
+      <details className="more-options mt-group">
+        <summary>{t.moreOptions}</summary>
+        <button className="quiet-link more-clear" type="button" onClick={handleClear}>{t.clearRecords}</button>
+        {/* 会员区：冲刺计划与 PDF/Excel 导出按 /api/auth/me 的权益放行，收在折叠里。 */}
+        <details className="member-zone mt-related" onToggle={(event) => handleMemberToggle(event.currentTarget.open)}>
+          <summary>{t.memberZoneSummary}</summary>
         <div className="member-grid mt-related grid gap-related sm:grid-cols-2">
           <div className="rounded-control border border-line px-related py-related">
             <h3 className="text-heading font-bold">{t.sprintHeading}</h3>
@@ -532,6 +535,7 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
             ) : null}
           </div>
         </div>
+        </details>
       </details>
 
       <dl className="mt-group grid grid-cols-2 gap-related sm:grid-cols-4" data-tool-stats>
