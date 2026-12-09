@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-08 · 不要把相关仓库（后端 slsefe/shuatiya-backend）当作本站源码仓库绑定；本站是前后端分离，站点源码只跟随前端仓库 — why: 2026-11-29 曾误绑后端仓库，平台在其上留下 shipsite/run_* 分支和 shipsite-check.yml；绑定已改回真实源码仓库，2026-12-08 按业主要求建清理改动删除残留 (from dijiang:turn_5a57f507a28d4b528738)
 
 ## Product decisions
 - 2026-12-06 · Maker chose build: 练习页 saa-practice 的全部切换控件（QA 的 toggle-1..8：练习模式 顺序/随机/按章节/错题复刷、章节范围 全部/域1..域4、解析语言 中/英）点击后必须即时写入选中状态、更新可见选中样式并联动抽题范围，Chromium 与 WebKit 一致。根因：这些「切换控件」被实现成 <select — why: QA 第 6 轮阻断：练习页 5 个切换控件在 Chromium 与 WebKit 下点击后状态均为 null（0 秒无响应）。real-path 输出显示这些「toggle」是 <select> 内的 <option>（顺序刷题/随机抽题/按章节抽题/错题复刷、全部章节/域1..域4、中文/English），点击 option 不会更新选中状态也不联动抽题范围——这是构建层把切换控件做成了不可点击的裸 option，属于页面缺陷，由 build 修复；记忆 miknf7 已 (from run_1512f1b5-efc-infra-qa)
