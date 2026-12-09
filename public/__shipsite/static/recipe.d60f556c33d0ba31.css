@@ -226,7 +226,7 @@ main{display:block;padding-bottom:var(--space-8)}
 /* The pricing page's two audience paragraphs are its only long prose: one
    full-measure column keeps them at 45–75 characters a line (design floor). */
 #plans .items-grid{grid-template-columns:1fr}
-#plans .item{max-width:48em}
+#plans .item{max-width:56em}
 .item{background:var(--surface);border-radius:var(--radius-m);padding:var(--space-5)}
 .item-title{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:700;margin:0 0 8px}
 .item-mark{width:10px;height:10px;border-radius:3px;background:var(--accent);flex:none;transform:translateY(-1px)}
@@ -340,7 +340,7 @@ textarea.field-input{min-height:140px;resize:vertical;line-height:1.7}
 /* ---------- appended: chrome extras, progress, domains, contact, legal ---------- */
 .page{padding:clamp(44px,6vw,76px) 0 clamp(64px,8vw,104px)}
 .col-wide{min-width:0}
-.section-body{max-width:48em;color:var(--text-dim);line-height:1.85;margin:0 0 var(--space-5)}
+.section-body{max-width:56em;color:var(--text-dim);line-height:1.85;margin:0 0 var(--space-5)}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:60;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:0 0 var(--radius-s) 0;font-weight:700}
 .skip-link:focus{left:0}
 .is-idle{opacity:.55}
@@ -426,7 +426,7 @@ textarea.field-input{min-height:140px;resize:vertical;line-height:1.7}
 .home-hero-head{grid-column:1;grid-row:1}
 .home-hero-side{grid-column:2;grid-row:1}
 .home-hero-tool{grid-column:1/-1;grid-row:2;min-width:0}
-.home-intro{margin-top:var(--space-5);max-width:48em}
+.home-intro{margin-top:var(--space-5);max-width:56em}
 @media (max-width:960px){
   .home-hero{display:flex;flex-direction:column}
   .home-hero-head{order:1}
