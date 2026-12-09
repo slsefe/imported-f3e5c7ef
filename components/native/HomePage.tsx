@@ -8,7 +8,7 @@ import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import { bank } from "../../lib/practice/engine";
 import { SaaProgress } from "../site/SaaProgress";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { FaqList, GalleryBand, PageUpdated, SectionBlock, renderInline } from "../site/Sections";
+import { FaqList, PageUpdated, SectionBlock, renderInline } from "../site/Sections";
 import SaaPracticeTool from "./SaaPracticeTool";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
@@ -22,12 +22,6 @@ export default function HomePage({ route, content, config }: Props) {
   for (const q of bank.questions) {
     domainCounts.set(q.domain, (domainCounts.get(q.domain) ?? 0) + 1);
   }
-  // The band shows the hero photo only; sections already render their own
-  // figures, so their images never repeat here.
-  const shownInSections = new Set(
-    content.sections.map((s) => s.image?.src).filter((src): src is string => Boolean(src)),
-  );
-  const images = content.hero && !shownInSections.has(content.hero.src) ? [content.hero] : [];
   return (
     <>
       <SiteHeader config={config} />
@@ -96,7 +90,6 @@ export default function HomePage({ route, content, config }: Props) {
               />
             ),
           )}
-          <GalleryBand images={images} label={t.galleryLabel} />
           {content.updated ? <PageUpdated date={content.updated} /> : null}
         </div>
       </main>
