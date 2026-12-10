@@ -478,11 +478,15 @@ main p a,main li a,main dd a,main td a,main dt a,main figcaption a{text-decorati
    hero gap so the tool's loop (controls → start → result → export) ends above
    the fold instead of spilling past 900px */
 .home-hero{row-gap:var(--space-4)}
-.status-strip{padding:var(--space-4)}
-.strip-title{margin:0 0 var(--space-3)}
+.status-strip{padding:var(--space-3)}
+.strip-title{margin:0 0 var(--space-2)}
 .meter{height:8px;margin-bottom:var(--space-2)}
-.meter-line{margin:0 0 var(--space-3)}
-.stat{padding:8px 10px}
-.stat-num{font-size:20px}
+.meter-line{margin:0 0 var(--space-2)}
+.stat{padding:6px 10px}
+.stat-num{font-size:18px;line-height:1.2}
 .strip-note{margin:var(--space-2) 0 0;font-size:12px}
+/* the fold itself is the loop's last row: keep it tight so panel bottom
+   (hero card → controls → start/export → 更多选项 → stats) stays under 900px */
+.more-options{margin-top:var(--space-2)}
+.more-options summary{padding:4px 0}
 `;
