@@ -448,12 +448,11 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
       </div>
 
       {/* 更多选项：清除本地记录与会员权益收进同一个折叠，首屏只留输入、开始与导出。 */}
-      <details className="more-options mt-group">
+      <details className="more-options mt-group" onToggle={(event) => handleMemberToggle(event.currentTarget.open)}>
         <summary>{t.moreOptions}</summary>
         <button className="quiet-link more-clear" type="button" onClick={handleClear}>{t.clearRecords}</button>
-        {/* 会员区：冲刺计划与 PDF/Excel 导出按 /api/auth/me 的权益放行，收在折叠里。 */}
-        <details className="member-zone mt-related" onToggle={(event) => handleMemberToggle(event.currentTarget.open)}>
-          <summary>{t.memberZoneSummary}</summary>
+        {/* 会员区：冲刺计划与 PDF/Excel 导出按 /api/auth/me 的权益放行，与清除记录
+            收在同一个折叠里——不再嵌套第二层 details，首屏不因此多出一个控件。 */}
         <div className="member-grid mt-related grid gap-related sm:grid-cols-2">
           <div className="rounded-control border border-line px-related py-related">
             <h3 className="text-heading font-bold">{t.sprintHeading}</h3>
@@ -535,7 +534,6 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
             ) : null}
           </div>
         </div>
-        </details>
       </details>
 
       <dl className="mt-group grid grid-cols-2 gap-related sm:grid-cols-4" data-tool-stats>
