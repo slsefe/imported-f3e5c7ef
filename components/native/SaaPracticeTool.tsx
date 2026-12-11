@@ -8,7 +8,10 @@
 // 不再依赖预先生成的 href。冲刺计划与 PDF/Excel 导出按 /api/auth/me 返回的
 // 会员权益放行（后端契约：权益经会话校验）；免费访客看到如实的会员说明。
 // task_start / task_complete / export 事件经 lib/track.ts 上报——首页
-// 「本周完成 N 题」的计数只来自这些真实事件。
+// 「本周完成 N 题」的计数只来自这些真实事件。判定结果一渲染，解析下方立即
+// 出现结果时机（result）的强付费卡：入门价与 /pricing/ 会员年付完全一致，
+// 卡片进入视口经 lib/track.ts 上报一次 paywall_shown（selling-funnel.v1
+// 契约），每次页面加载只报一次。
 // DOM 契约：根元素带 data-capability/data-operation，每个输入带 data-tool-input，
 // 结果包在 data-tool-output 内，data-state 走 idle → success（无效提交为 error）。
 
@@ -148,6 +151,40 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
     observer.observe(el);
     return () => observer.disconnect();
   }, [paywallMoment]);
+
+  // 结果时机（result）的强付费卡：判定结果一渲染就贴在解析下方，正是访客
+  // 刚感到价值的时刻。卡片进入视口时经 lib/track.ts 上报一次 paywall_shown
+  // （moment=result、offer_id=vip、variant=default，带漏斗本次访问 ref），
+  // 每次页面加载只报一次；权益已核实为会员的访客不标付费墙。卡片不带
+  // data-shipsite-paywall，漏斗脚本就不会对同一时机再报一次——这里的显式
+  // 上报本身走 selling-funnel.v1 的事件契约（脚本未安装的页面也照常记录）。
+  const resultCardRef = useRef<HTMLElement | null>(null);
+  const resultPaywallSeenRef = useRef(false);
+  const resultPaywallVisible = verdict !== null && memberState !== "member";
+  useEffect(() => {
+    const el = resultCardRef.current;
+    if (!el || !resultPaywallVisible || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (resultPaywallSeenRef.current) continue;
+          resultPaywallSeenRef.current = true;
+          const props: Record<string, string | number | boolean> = {
+            moment: "result",
+            offer_id: "vip",
+            variant: "default",
+          };
+          const visitRef = funnelVisitRef();
+          if (visitRef) props.ref = visitRef;
+          track("paywall_shown", props);
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [resultPaywallVisible]);
 
   function commit(next: PracticeRecord) {
     setRecord(next);
@@ -525,6 +562,54 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
           </article>
         )}
       </div>
+
+      {verdict !== null && memberState !== "member" ? (
+        // 结果时机的强付费卡：结果一出来就贴在解析下方。只放 /pricing/ 会员
+        // 年付的现有入门价（8 元/月，按年计费 96 元，省 33%——数字与定价页
+        // 及 content/pricing.json 的年付报价完全一致，不改价），不编评价、
+        // 用户数与退款承诺，也不放假倒计时。购买入口未开放，口径与定价页
+        // 一致：即将开放，详情见 /pricing/。免费功能不受影响：卡片纯展示，
+        // 不挡任何免费操作。
+        <aside
+          aria-label={t.planVip}
+          className="result-paywall mt-group rounded-panel border border-line bg-surface p-related"
+          data-shipsite-moment="result"
+          ref={resultCardRef}
+        >
+          <div className="flex flex-wrap items-center gap-related">
+            <h3 className="text-heading font-bold">{t.planVip}</h3>
+            <span className="text-sm text-muted">{t.recommendTag}</span>
+          </div>
+          <p className="mt-related">
+            <span className="text-heading font-bold">8</span>
+            <span className="text-sm text-muted">元/月</span>
+          </p>
+          <p className="mt-related text-sm text-muted">
+            {formatMessage(t.savePct, { pct: 33 })}，{formatMessage(t.billedYearly, { price: "96 元" })}
+          </p>
+          <ul className="mt-related grid gap-related text-sm">
+            <li>{t.tierVip1}</li>
+            <li>{t.tierVip2}</li>
+            <li>{t.tierVip3}</li>
+            <li>{t.tierVip4}</li>
+          </ul>
+          <p className="mt-related text-sm text-muted">
+            <span aria-disabled="true">{t.planComingSoon}</span>
+            {" · "}
+            <a
+              href="/pricing/"
+              data-shipsite-cta="vip"
+              data-shipsite-moment="result"
+              data-shipsite-offer="vip"
+              data-shipsite-variant="default"
+              onClick={() => handleCtaClick("result")}
+            >
+              {t.planVip}
+            </a>
+          </p>
+          <p className="mt-related text-sm text-muted">{t.comingSoonNote}</p>
+        </aside>
+      ) : null}
 
       {/* 更多选项：清除本地记录与会员权益收进同一个折叠，首屏只留输入、开始与导出。 */}
       <details className="more-options mt-group" onToggle={(event) => handleMemberToggle(event.currentTarget.open)}>
