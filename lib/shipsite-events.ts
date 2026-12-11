@@ -129,6 +129,26 @@ function watchOwnReports(): void {
 }
 watchOwnReports();
 
+const PAYWALL_LEDGER_KEY = "shuatiya.paywallShown";
+const PAYWALL_LEDGER_MAX = 50;
+
+/**
+ * paywall_shown lives only in the current page's records, while the member export
+ * (lib/practice/memberExport.ts) runs on a page of its own, so this one event is
+ * also kept on the device: a small localStorage ledger (max 50 entries) with the
+ * moment and the offer id. This is the device's own record, not a report — it is
+ * written before the consent gate and never leaves the browser from here.
+ */
+function rememberPaywall(name: string, body: Props, path: string, at: number): void {
+  if (name !== "paywall_shown" || typeof localStorage === "undefined") return;
+  try {
+    const kept = JSON.parse(localStorage.getItem(PAYWALL_LEDGER_KEY) || "[]") as Array<{ at: string; path: string; moment: string; offer: string }>;
+    kept.push({ at: new Date(at).toISOString(), path, moment: String(body.moment ?? "page"), offer: String(body.offer_id ?? "") });
+    while (kept.length > PAYWALL_LEDGER_MAX) kept.shift();
+    localStorage.setItem(PAYWALL_LEDGER_KEY, JSON.stringify(kept));
+  } catch { /* storage blocked: the report itself already went out */ }
+}
+
 /** Report one event: the in-page record, every analytics platform the page loads (production), and the site's own record. */
 export function track(name: string, props: Props = {}, options: { kit?: boolean } = {}): void {
   const w = win();
@@ -142,6 +162,7 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean 
   if (now - (last.get(key) ?? 0) < REPEAT_MS) return;
   last.set(key, now);
   (w.__shipsiteEvents ||= []).push({ name, path, at: new Date(now).toISOString(), props: body, ...(options.kit ? { kit: true } : {}) } satisfies Recorded);
+  rememberPaywall(name, body, path, now);
   if (!mayReport()) return;
   if (process.env.NEXT_PUBLIC_BUILD_ENV === "production") {
     try { w.gtag?.("event", name, body); } catch { /* a vendor's failure is never the page's */ }
