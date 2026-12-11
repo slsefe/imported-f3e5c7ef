@@ -35,6 +35,7 @@ import {
   exportProgressXlsx,
   fetchMemberEntitlements,
   memberExportUsedThisMonth,
+  trackFirstPaidUse,
 } from "../../lib/practice/memberExport";
 import { buildSprintPlan, type SprintPlan } from "../../lib/practice/sprint";
 import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
@@ -53,6 +54,21 @@ function funnelVisitRef(): string | undefined {
   if (typeof window === "undefined") return undefined;
   const state = (window as unknown as { __shipsiteFunnel?: { ref?: string } }).__shipsiteFunnel;
   return state && typeof state.ref === "string" && state.ref !== "" ? state.ref : undefined;
+}
+
+// 付费按钮点击：cta_click(offer_id, variant, moment)，与 paywall_shown 同一事件
+// 契约。按钮同时带 data-shipsite-cta/-moment/-offer/-variant 供漏斗脚本在捕获
+// 阶段上报并装饰链接；这里的显式上报是脚本未安装页面上的兜底，与现有
+// paywall_shown 的双通道约定一致。
+function handleCtaClick(moment: string) {
+  const props: Record<string, string | number | boolean> = {
+    moment,
+    offer_id: "vip",
+    variant: "default",
+  };
+  const visitRef = funnelVisitRef();
+  if (visitRef) props.ref = visitRef;
+  track("cta_click", props);
 }
 
 const EMPTY_RECORD: PracticeRecord = {
@@ -274,6 +290,9 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
       setSprintPlan(null);
       return;
     }
+    // 冲刺计划（刷题高级模式）是会员功能：付费用户首次调用时上报
+    // first_paid_use，memberExport 的设备级去重保证只报一次。
+    trackFirstPaidUse(ent.tier);
     setSprintMsg("");
     setSprintPlan(buildSprintPlan(sprintDate, progressTotals(record, BANK_TOTAL).remain));
   }
@@ -298,6 +317,9 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
       track("task_error", { reason: "export_quota_used" });
       return;
     }
+    // 会员导出（PDF/Excel）是付费功能：付费用户（服务端权益已核实）首次调用时
+    // 上报 first_paid_use，memberExport 的设备级去重保证只报一次。
+    if (isMember && ent) trackFirstPaidUse(ent.tier);
     const result = kind === "pdf" ? await exportProgressPdf() : await exportProgressXlsx();
     setExportBusy("");
     if (result.ok) {
@@ -543,7 +565,16 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
                 {sprintMsg === t.sprintMemberOnly ? (
                   <>
                     {" "}
-                    <a href="/pricing/">{t.planVip}</a>
+                    <a
+                      href="/pricing/"
+                      data-shipsite-cta="vip"
+                      data-shipsite-moment="upgrade_card"
+                      data-shipsite-offer="vip"
+                      data-shipsite-variant="default"
+                      onClick={() => handleCtaClick("upgrade_card")}
+                    >
+                      {t.planVip}
+                    </a>
                   </>
                 ) : null}
               </p>
@@ -597,7 +628,17 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
               <div className="mt-related">
                 <p className="form-status text-muted" role="status">{formatMessage(t.memberExportUsed, { used: exportUsed })}</p>
                 <p className="form-status text-muted" role="status">{t.memberExportNeed}</p>
-                <a className="quiet-link" href="/pricing/">{t.planVip}</a>
+                  <a
+                    className="quiet-link"
+                    href="/pricing/"
+                    data-shipsite-cta="vip"
+                    data-shipsite-moment="quota_exhausted"
+                    data-shipsite-offer="vip"
+                    data-shipsite-variant="default"
+                    onClick={() => handleCtaClick("quota_exhausted")}
+                  >
+                    {t.planVip}
+                  </a>
               </div>
             ) : memberState === "anon" ? (
               <p className="form-status mt-related text-muted" role="status">{t.memberExportNeed}</p>
