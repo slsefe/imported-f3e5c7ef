@@ -12,6 +12,13 @@ type EventProps = Record<string, string | number | boolean>;
 declare global {
   interface Window {
     __shipsiteEvents?: { name: string; path: string; at: string }[];
+    // Selling-funnel state lib/shipsite-funnel.js installs (paywall_shown with
+    // moment and offer_id, cta_click, …); read by the member export ledger.
+    __shipsiteFunnel?: {
+      version: string;
+      ref: string;
+      events: { name: string; props: EventProps; at: string }[];
+    };
   }
 }
 
