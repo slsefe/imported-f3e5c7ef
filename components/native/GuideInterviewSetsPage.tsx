@@ -24,7 +24,7 @@ function SetsSection({ section }: { section: PageSection }) {
             <li key={it.title} className="domain-card">
               <strong className="domain-item-title">{it.title}</strong>
               <span className="domain-item-body">{renderInline(it.body)}</span>
-              <a className="quiet-link" href="#saa-tool-title">{t_startPractice}</a>
+              <a className="quiet-link" href="#saa-tool-title">就地开刷</a>
             </li>
           ))}
         </ul>
