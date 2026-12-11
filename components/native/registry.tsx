@@ -33,6 +33,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
+  // /ladder/ is the guide's public URL on the trailing-slash export; the
+  // earlier Chinese path stays registered so an already-published route keeps
+  // rendering the authored page unchanged.
+  "/ladder/": GuideQuestionOrderPage,
   "/刷题顺序/": GuideQuestionOrderPage,
   "/秋招刷题/": GuideAutumnCalendarPage,
   "/面试题单/": GuideInterviewSetsPage,
