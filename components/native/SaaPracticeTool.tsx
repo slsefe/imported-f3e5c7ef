@@ -12,7 +12,7 @@
 // DOM 契约：根元素带 data-capability/data-operation，每个输入带 data-tool-input，
 // 结果包在 data-tool-output 内，data-state 走 idle → success（无效提交为 error）。
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   bank,
   BANK_TOTAL,
@@ -44,6 +44,17 @@ type Props = { language?: string };
 
 type Verdict = { correct: boolean; correctIdx: number[] };
 
+// 免费首发的导出额度：每月 20 次（与 ui-strings 的「每月 20 次」一致）。
+const MEMBER_EXPORT_CAP = 20;
+
+// 漏斗脚本（lib/shipsite-funnel.js）安装后的本次访问 ref：带上它，平台漏斗才能
+// 把 paywall_shown 归到同一次访问。脚本未安装时省略该字段。
+function funnelVisitRef(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const state = (window as unknown as { __shipsiteFunnel?: { ref?: string } }).__shipsiteFunnel;
+  return state && typeof state.ref === "string" && state.ref !== "" ? state.ref : undefined;
+}
+
 const EMPTY_RECORD: PracticeRecord = {
   answered: {},
   wrong: [],
@@ -73,11 +84,54 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
   const [exportBusy, setExportBusy] = useState<"" | "pdf" | "xlsx">("");
   const [exportMsg, setExportMsg] = useState("");
   const [exportUsed, setExportUsed] = useState(0);
+  // 免费配额用尽：本月导出额度已用完。会员区此时呈现 quota_exhausted 时机的
+  // 付费选择，替代常规升级提示——同一视口内只保留这一种付费选择。
+  const [quotaExhausted, setQuotaExhausted] = useState(false);
 
   // 装载本地学习记录（与进度卡共用），损坏或不可用时从零开始，绝不假装有记录。
+  // 导出额度同样来自本机记录：本月额度已用完的访客回来，会员区打开时直接
+  // 呈现 quota_exhausted 时机的付费选择，不必等下一次点击被挡才出现。
   useEffect(() => {
     setRecord(loadRecord());
+    const used = memberExportUsedThisMonth();
+    setExportUsed(used);
+    setQuotaExhausted(used >= MEMBER_EXPORT_CAP);
   }, []);
+
+  // 转化漏斗「看到付费选择」：会员区这张升级卡进入视口时经 lib/track.ts 上报
+  // paywall_shown，字段与 lib/shipsite-funnel.js 的事件契约一致——moment 取
+  // data-shipsite-moment（匿名访客的升级提示为 upgrade_card，免费配额用尽后
+  // 为 quota_exhausted）、offer_id=vip、variant 取 data-shipsite-variant（缺省
+  // default），并带上漏斗本次访问的 ref。每个时机每次页面加载只报一次；权益
+  // 未核实或已是会员时不标付费墙，折叠收起时元素不可见、不会上报。
+  const memberZoneRef = useRef<HTMLDivElement | null>(null);
+  const paywallMomentsRef = useRef<Set<string>>(new Set<string>());
+  const paywallMoment = quotaExhausted ? "quota_exhausted" : memberState === "anon" ? "upgrade_card" : "";
+  useEffect(() => {
+    const el = memberZoneRef.current;
+    if (!el || paywallMoment === "" || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const seen = paywallMomentsRef.current;
+          if (seen.has(paywallMoment)) continue;
+          seen.add(paywallMoment);
+          const props: Record<string, string | number | boolean> = {
+            moment: paywallMoment,
+            offer_id: el.dataset.shipsiteOffer || "vip",
+            variant: el.dataset.shipsiteVariant || "default",
+          };
+          const visitRef = funnelVisitRef();
+          if (visitRef) props.ref = visitRef;
+          track("paywall_shown", props);
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [paywallMoment]);
 
   function commit(next: PracticeRecord) {
     setRecord(next);
@@ -234,12 +288,13 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
     // 免费首发阶段：登录与付费尚未开通，导出文件在访客设备上本地生成，
     // 无需登录即可使用；每月 20 次的额度人人执行（会员按服务端权益、
     // 匿名访客按同一额度的本地计数执行）。
-    const monthlyCap = isMember && ent ? ent.export_per_month : 20;
+    const monthlyCap = isMember && ent ? ent.export_per_month : MEMBER_EXPORT_CAP;
     const used = memberExportUsedThisMonth();
     setExportUsed(used);
     if (used >= monthlyCap) {
       setExportBusy("");
       setExportMsg(formatMessage(t.memberExportUsed, { used }));
+      setQuotaExhausted(true);
       track("task_error", { reason: "export_quota_used" });
       return;
     }
@@ -247,7 +302,9 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
     setExportBusy("");
     if (result.ok) {
       countMemberExport();
-      setExportUsed(memberExportUsedThisMonth());
+      const nowUsed = memberExportUsedThisMonth();
+      setExportUsed(nowUsed);
+      setQuotaExhausted(nowUsed >= monthlyCap);
       setExportMsg(formatMessage(t.memberExportDone, { filename: result.filename }));
       track("export", { format: kind, tool: "saa-practice" });
     } else {
@@ -453,7 +510,14 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
         <button className="quiet-link more-clear" type="button" onClick={handleClear}>{t.clearRecords}</button>
         {/* 会员区：冲刺计划与 PDF/Excel 导出按 /api/auth/me 的权益放行，与清除记录
             收在同一个折叠里——不再嵌套第二层 details，首屏不因此多出一个控件。 */}
-        <div className="member-grid mt-related grid gap-related sm:grid-cols-2">
+        <div
+          className="member-grid mt-related grid gap-related sm:grid-cols-2"
+          ref={memberZoneRef}
+          data-shipsite-paywall={paywallMoment || undefined}
+          data-shipsite-moment={paywallMoment || undefined}
+          data-shipsite-offer={paywallMoment ? "vip" : undefined}
+          data-shipsite-variant={paywallMoment ? "default" : undefined}
+        >
           <div className="rounded-control border border-line px-related py-related">
             <h3 className="text-heading font-bold">{t.sprintHeading}</h3>
             <p className="text-sm text-muted">{t.sprintHint}</p>
@@ -523,10 +587,19 @@ export default function SaaPracticeTool({ language = "zh" }: Props) {
                 {exportBusy === "xlsx" ? t.memberExportBusy : t.memberExportXlsx}
               </button>
             </div>
-            {exportUsed > 0 ? (
+            {exportUsed > 0 && !quotaExhausted ? (
               <p className="text-sm text-muted mt-related">{formatMessage(t.memberExportUsed, { used: exportUsed })}</p>
             ) : null}
-            {memberState === "anon" ? (
+            {quotaExhausted ? (
+              // 免费配额用尽：本月 20 次已用完。这是 quota_exhausted 时机的付费
+              // 选择——视口内唯一的付费墙，替代常规升级提示，复用会员页文案与
+              // /pricing/ 入口，手机与桌面都按现有类正常堆叠。
+              <div className="mt-related">
+                <p className="form-status text-muted" role="status">{formatMessage(t.memberExportUsed, { used: exportUsed })}</p>
+                <p className="form-status text-muted" role="status">{t.memberExportNeed}</p>
+                <a className="quiet-link" href="/pricing/">{t.planVip}</a>
+              </div>
+            ) : memberState === "anon" ? (
               <p className="form-status mt-related text-muted" role="status">{t.memberExportNeed}</p>
             ) : null}
             {exportMsg !== "" ? (
