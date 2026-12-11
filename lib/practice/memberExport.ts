@@ -7,6 +7,7 @@
 //
 // pdf-lib / xlsx / 字体都按需动态加载，只在实际导出时进入浏览器。
 
+import { track } from "../track";
 import { bank, DOMAIN_LABELS, loadRecord, progressTotals, type PracticeQuestion } from "./engine";
 
 export type WrongBookRow = {
@@ -89,6 +90,29 @@ export function countMemberExport(): void {
   } catch {
     /* storage blocked: the file was still generated */
   }
+}
+
+// first_paid_use（漏斗契约：付费用户首次使用任一付费功能，只计一次）的去重：
+// 设备上的 localStorage 标记跨会话去重，模块级标记兜底同一页面会话内的重复
+// 调用；存储被拦时宁可上报（可能重复）也绝不漏报。后端 /api/pay/webhook 已按
+// transaction 幂等记录 purchase；这里的标记只负责客户端这一步不重复上报。
+const FIRST_PAID_USE_KEY = "shuatiya.firstPaidUse";
+
+let firstPaidUseSent = false;
+
+/** 付费用户首次使用付费功能时上报 first_paid_use(offer_id, plan_id)；同一设备只上报一次。 */
+export function trackFirstPaidUse(planId: string, offerId = "vip"): void {
+  if (typeof window === "undefined" || firstPaidUseSent) return;
+  firstPaidUseSent = true;
+  let first = false;
+  try {
+    first = !window.localStorage.getItem(FIRST_PAID_USE_KEY);
+    if (first) window.localStorage.setItem(FIRST_PAID_USE_KEY, "1");
+  } catch {
+    first = true; // storage blocked: report rather than lose the step forever
+  }
+  if (!first) return;
+  track("first_paid_use", { offer_id: offerId, plan_id: planId });
 }
 
 export function progressSummaryRows(): { label: string; value: string }[] {
