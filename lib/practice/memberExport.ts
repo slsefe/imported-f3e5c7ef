@@ -7,6 +7,7 @@
 //
 // pdf-lib / xlsx / 字体都按需动态加载，只在实际导出时进入浏览器。
 
+import { track } from "../track";
 import { bank, DOMAIN_LABELS, loadRecord, progressTotals, type PracticeQuestion } from "./engine";
 
 export type WrongBookRow = {
@@ -15,6 +16,19 @@ export type WrongBookRow = {
   yourAnswer: string;
   correctAnswer: string;
   why: string;
+};
+
+// 会员数据导出的可携性部分：访客在本设备上被记录的付费提示（paywall_shown）
+// 事件，随进度与错题清单一起导出。事件经既有管线（lib/track 与
+// lib/shipsite-events → /api/_site/events → D1）入库之外，设备上留有三处记录：
+// 持久账本（lib/shipsite-events.ts 写入的 localStorage，跨页面存活）、漏斗状态
+// window.__shipsiteFunnel.events（带时机 moment 与套餐 offer_id）和站内事件
+// 记录 window.__shipsiteEvents（带页面路径）。
+export type PaywallShownRow = {
+  seenAt: string;
+  path: string;
+  moment: string;
+  offer: string;
 };
 
 export type MemberEntitlements = {
@@ -78,6 +92,29 @@ export function countMemberExport(): void {
   }
 }
 
+// first_paid_use（漏斗契约：付费用户首次使用任一付费功能，只计一次）的去重：
+// 设备上的 localStorage 标记跨会话去重，模块级标记兜底同一页面会话内的重复
+// 调用；存储被拦时宁可上报（可能重复）也绝不漏报。后端 /api/pay/webhook 已按
+// transaction 幂等记录 purchase；这里的标记只负责客户端这一步不重复上报。
+const FIRST_PAID_USE_KEY = "shuatiya.firstPaidUse";
+
+let firstPaidUseSent = false;
+
+/** 付费用户首次使用付费功能时上报 first_paid_use(offer_id, plan_id)；同一设备只上报一次。 */
+export function trackFirstPaidUse(planId: string, offerId = "vip"): void {
+  if (typeof window === "undefined" || firstPaidUseSent) return;
+  firstPaidUseSent = true;
+  let first = false;
+  try {
+    first = !window.localStorage.getItem(FIRST_PAID_USE_KEY);
+    if (first) window.localStorage.setItem(FIRST_PAID_USE_KEY, "1");
+  } catch {
+    first = true; // storage blocked: report rather than lose the step forever
+  }
+  if (!first) return;
+  track("first_paid_use", { offer_id: offerId, plan_id: planId });
+}
+
 export function progressSummaryRows(): { label: string; value: string }[] {
   const record = loadRecord();
   const totals = progressTotals(record);
@@ -111,10 +148,69 @@ export function wrongBookRows(): WrongBookRow[] {
     });
 }
 
+// 与 lib/shipsite-events.ts 的 rememberPaywall 共用的设备账本：paywall_shown
+// 发生时留一份在 localStorage（最多 50 条），会员导出（通常发生在之后的页面）
+// 仍能读到价格页上看到的付费提示。
+const PAYWALL_LEDGER_KEY = "shuatiya.paywallShown";
+
+type LedgeredPaywall = { at: string; path: string; moment: string; offer: string };
+
+function loadPaywallLedger(): LedgeredPaywall[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(PAYWALL_LEDGER_KEY) || "[]") as LedgeredPaywall[];
+    return Array.isArray(parsed) ? parsed.filter((row) => row != null && typeof row.at === "string" && typeof row.path === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+/** 本设备记录的 paywall_shown 事件：持久账本＋当前页面的漏斗状态与站内事件记录，按时间相近去重。 */
+export function paywallShownRows(): PaywallShownRow[] {
+  if (typeof window === "undefined") return [];
+  const rows: PaywallShownRow[] = [];
+  const near = (at: number) =>
+    rows.some((row) => {
+      const seen = Date.parse(row.seenAt);
+      return !Number.isNaN(seen) && Math.abs(seen - at) < 2_000;
+    });
+  for (const entry of loadPaywallLedger()) {
+    const at = Date.parse(entry.at);
+    if (!Number.isNaN(at) && near(at)) continue;
+    rows.push({ seenAt: entry.at, path: entry.path || "/", moment: entry.moment || "page", offer: entry.offer || "" });
+  }
+  for (const event of window.__shipsiteFunnel?.events ?? []) {
+    if (event.name !== "paywall_shown") continue;
+    const at = Date.parse(event.at);
+    if (!Number.isNaN(at) && near(at)) continue;
+    rows.push({
+      seenAt: event.at,
+      path: window.location.pathname || "/",
+      moment: String(event.props.moment ?? "page"),
+      offer: String(event.props.offer_id ?? ""),
+    });
+  }
+  for (const event of window.__shipsiteEvents ?? []) {
+    if (event.name !== "paywall_shown") continue;
+    const at = Date.parse(event.at);
+    if (!Number.isNaN(at) && near(at)) continue;
+    rows.push({ seenAt: event.at, path: event.path, moment: "page", offer: "" });
+  }
+  return rows;
+}
+
 function timestampLabel(): string {
   const d = new Date();
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+}
+
+/** 事件记录里的 ISO 时间 → 报表里的本地时间文本（无法解析时原样保留）。 */
+function eventTimeLabel(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
 
 function downloadBlob(data: ArrayBuffer, mime: string, filename: string): void {
@@ -216,6 +312,18 @@ export async function exportProgressPdf(): Promise<ExportResult> {
       drawLine(`你的答案：${row.yourAnswer} · 正确答案：${row.correctAnswer}`, 10, dim, 3);
       drawLine(`解析：${row.why}`, 10, dim, 10);
     });
+    y -= 8;
+
+    // 数据可携性：本设备记录到的付费提示事件（paywall_shown，时机 + 套餐）。
+    const paywall = paywallShownRows();
+    drawLine(`付费提示记录（paywall_shown，${paywall.length} 条）`, 14, ink, 6);
+    if (paywall.length === 0) {
+      drawLine("本设备还没有记录到付费提示事件；打开价格页时会记录一条。", 11, dim, 4);
+    }
+    paywall.forEach((row, index) => {
+      drawLine(`${index + 1}. ${eventTimeLabel(row.seenAt)} · ${row.path}`, 11, ink, 3);
+      drawLine(`时机：${row.moment} · 套餐：${row.offer || "—"}`, 10, dim, 8);
+    });
 
     const bytes = await pdf.save();
     const filename = `刷题呀学习进度报告-${timestampLabel()}.pdf`;
@@ -249,6 +357,14 @@ export async function exportProgressXlsx(): Promise<ExportResult> {
       ...rows.map((row) => [row.domain, row.question, row.yourAnswer, row.correctAnswer, row.why]),
     ]);
     lib.utils.book_append_sheet(wb, wrongSheet, "错题清单");
+
+    // 数据可携性：本设备记录到的付费提示事件（paywall_shown，时机 + 套餐）。
+    const paywallRows = paywallShownRows();
+    const paywallSheet = lib.utils.aoa_to_sheet([
+      ["事件", "时间", "页面", "时机", "套餐"],
+      ...paywallRows.map((row) => ["paywall_shown", eventTimeLabel(row.seenAt), row.path, row.moment, row.offer || "—"]),
+    ]);
+    lib.utils.book_append_sheet(wb, paywallSheet, "付费提示");
 
     const bytes = lib.write(wb, { bookType: "xlsx", type: "array" }) as ArrayBuffer;
     const filename = `刷题呀学习记录-${timestampLabel()}.xlsx`;

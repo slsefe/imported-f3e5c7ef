@@ -10,7 +10,10 @@
 //                             keyed by the first-party visitor cookie — free, no sign-in, no paid uplift
 //   POST /api/_site/events  — the site-events collector (D1)
 //   *    /api/auth/google/* — sign-in: 503 google_not_connected until the owner adds the keys
-//   *    /api/pay/*         — payments: 503 payment_not_connected until the owner adds the keys
+//   *    /api/pay/*         — payments: 503 payment_not_connected until the owner adds the keys;
+//                             the webhook still records the funnel's purchase step from a
+//                             success-shaped callback (idempotent per transaction) and answers
+//                             200 for it — a retried delivery is the provider's contract
 // Nothing here calls a third-party service; the only store is the site's D1.
 import bank from "../lib/practice/bank.json";
 
@@ -134,6 +137,34 @@ async function ensureSchema(db) {
     }
   }
   schemaReady.add(db);
+}
+
+// Server-side funnel events (checkout_started, purchase) land in the same
+// D1 rows the client collector writes: POST /api/_site/events and lib/track
+// both end at shipsite_events with the props serialized as JSON text, so the
+// funnel reads one row shape no matter which side observed the step. A
+// failed analytics write must not fail the payment flow it observes.
+async function recordSiteEvent(db, name, path, props) {
+  await ensureSchema(db);
+  try {
+    await db
+      .prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?1, ?2, ?3, ?4)")
+      .bind(name, String(path).slice(0, 200), JSON.stringify(props), new Date().toISOString())
+      .run();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// plan_id / offer_id for the funnel events, from the checkout or callback
+// payload (query parameters accepted too). plan_id falls back to the one
+// sellable plan (vip) so the contract's plan_id is always present; offer_id
+// defaults to the plan — the pricing contract's single offer.
+function planAndOfferFrom(body, url) {
+  const planId = String(body.plan_id ?? url.searchParams.get("plan_id") ?? "vip").trim().slice(0, 60) || "vip";
+  const offerId = String(body.offer_id ?? url.searchParams.get("offer_id") ?? planId).trim().slice(0, 60) || planId;
+  return { planId, offerId };
 }
 
 export async function handleApi(request, env) {
@@ -386,6 +417,19 @@ export async function handleApi(request, env) {
     return json({ ok: false, error: "google_not_connected" }, 503);
   }
 
+  // Selling-funnel step checkout_started: this route IS the checkout entry,
+  // so every request here is a visitor opening the checkout. Recorded before
+  // the branch below answers (still 503 payment_not_connected until the
+  // owner connects the provider), into the same shipsite_events rows the
+  // client collector writes, with props per the funnel contract.
+  if (path === "/api/pay/checkout") {
+    const db = env.DB;
+    if (db) {
+      const { planId, offerId } = planAndOfferFrom(await readBody(request), url);
+      await recordSiteEvent(db, "checkout_started", url.pathname, { plan_id: planId, offer_id: offerId });
+    }
+  }
+
   if (path === "/api/pay/checkout" || path === "/api/pay/return" || path === "/api/pay/portal") {
     if (isBrowserNavigation(request)) {
       return new Response(notReadyPage("购买入口尚未开通", "会员计划的购买通道还在准备中。现在免登录就能使用全部题库：刷题、判分、错题本、收藏与进度导出都不收费。购买入口开放后，价格页会第一时间更新。"), {
@@ -397,7 +441,52 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/pay/webhook") {
-    return json({ ok: false, error: "payment_not_connected" }, 503);
+    // The payment provider's callback. Until the owner connects the keys
+    // there is no signature to verify, so a payload that does not claim a
+    // paid order keeps the honest 503 payment_not_connected. A success
+    // payload is the funnel's purchase step: recorded into the same
+    // shipsite_events rows the client collector writes, carrying the
+    // transaction identifier, and idempotent — a redelivered callback finds
+    // the already-recorded purchase and answers without a second row.
+    // Analytics only: nothing here grants an entitlement.
+    const body = await readBody(request);
+    const state = String(body.status ?? body.event ?? body.type ?? "").toLowerCase();
+    // What counts as "paid". The suffix checks require a separator before
+    // the word, so "unpaid" and failure states fall through to the 503.
+    const paid =
+      state === "paid" ||
+      state === "success" ||
+      state === "succeeded" ||
+      state.endsWith(".paid") ||
+      state.endsWith(".succeeded") ||
+      state.endsWith("_paid") ||
+      body.paid === true ||
+      body.success === true;
+    const orderId = String(body.order_id ?? body.orderId ?? body.id ?? "").trim().slice(0, 100);
+    const transaction = String(body.transaction_id ?? body.transactionId ?? body.provider_ref ?? orderId)
+      .trim()
+      .slice(0, 100);
+    const db = env.DB;
+    if (!db || !paid || !transaction) return json({ ok: false, error: "payment_not_connected" }, 503);
+    await ensureSchema(db);
+    let seen;
+    try {
+      seen = await db
+        .prepare(
+          "SELECT 1 AS seen FROM shipsite_events WHERE name = 'purchase' AND json_extract(props, '$.transaction_id') = ?1 LIMIT 1",
+        )
+        .bind(transaction)
+        .first();
+    } catch {
+      return json({ ok: false, error: "db_unavailable" }, 503);
+    }
+    if (seen) return json({ ok: true, deduped: true });
+    const { planId, offerId } = planAndOfferFrom(body, url);
+    const props = { plan_id: planId, offer_id: offerId, transaction_id: transaction };
+    if (orderId && orderId !== transaction) props.order_id = orderId;
+    const recorded = await recordSiteEvent(db, "purchase", url.pathname, props);
+    if (!recorded) return json({ ok: false, error: "db_unavailable" }, 503);
+    return json({ ok: true });
   }
 
   return json({ ok: false, error: "not_found" }, 404);

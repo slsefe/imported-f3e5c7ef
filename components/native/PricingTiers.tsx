@@ -7,6 +7,14 @@ import { track } from "../../lib/track";
 
 type Props = { language?: string; freeCtaLabel?: string; freeCtaHref?: string };
 
+// 漏斗脚本（lib/shipsite-funnel.js）安装后的本次访问 ref：带上它，平台漏斗才能
+// 把 paywall_shown 归到同一次访问。脚本未安装时省略该字段。
+function funnelVisitRef(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const state = (window as unknown as { __shipsiteFunnel?: { ref?: string } }).__shipsiteFunnel;
+  return state && typeof state.ref === "string" && state.ref !== "" ? state.ref : undefined;
+}
+
 // The billing toggle opens on the yearly view: that is the pricing contract's
 // price_display.default_billing. The contract prices the member plan at
 // 12 元/月 and the annual plan at 8× monthly = 96 元/年 (≈8 元/月, −33%), so
@@ -20,10 +28,13 @@ export default function PricingTiers({ language = "zh", freeCtaLabel, freeCtaHre
   const t = uiStringsFor(language);
   const [annual, setAnnual] = useState(true);
   const freeCta = freeCtaLabel || t.planFreeCta;
-  // 转化漏斗 selling-funnel.v1 第 4 步「看到付费卡」：付费卡进入视口时上报
-  // paywall_shown（每次页面加载只报一次）。站点免费首发、购买未开放，付费卡
-  // 即这里「即将开放」的会员卡；标记 data-shipsite-paywall/-moment/-offer 供
-  // 漏斗读取，不含任何购买入口。
+  // 转化漏斗 selling-funnel.v1「看到付费选择」：付费卡进入视口时上报
+  // paywall_shown（每次页面加载只报一次），字段与 lib/shipsite-funnel.js 的事件
+  // 契约一致：moment=member_page（会员页/定价页时机）、offer_id=vip、variant 取
+  // data-shipsite-variant（缺省 default），并带上漏斗本次访问的 ref。0.25 的
+  // 可见比例照顾手机横屏这类矮视口里的高卡片。站点免费首发、购买未开放，付费
+  // 卡即这里「即将开放」的会员卡；标记 data-shipsite-paywall/-moment/-offer/
+  // -variant 供漏斗读取，不含任何购买入口。
   const paidCardRef = useRef<HTMLElement | null>(null);
   const paywallSeenRef = useRef(false);
   useEffect(() => {
@@ -34,14 +45,18 @@ export default function PricingTiers({ language = "zh", freeCtaLabel, freeCtaHre
         for (const entry of entries) {
           if (entry.isIntersecting && !paywallSeenRef.current) {
             paywallSeenRef.current = true;
-            track("paywall_shown", {
-              moment: card.dataset.shipsiteMoment || "page",
-              offer_id: card.dataset.shipsiteOffer || "vip-annual",
-            });
+            const props: Record<string, string | number | boolean> = {
+              moment: card.dataset.shipsiteMoment || "member_page",
+              offer_id: card.dataset.shipsiteOffer || "vip",
+              variant: card.dataset.shipsiteVariant || "default",
+            };
+            const visitRef = funnelVisitRef();
+            if (visitRef) props.ref = visitRef;
+            track("paywall_shown", props);
           }
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.25 }
     );
     observer.observe(card);
     return () => observer.disconnect();
@@ -74,8 +89,9 @@ export default function PricingTiers({ language = "zh", freeCtaLabel, freeCtaHre
           className="tier is-recommended"
           ref={paidCardRef}
           data-shipsite-paywall=""
-          data-shipsite-moment="page"
-          data-shipsite-offer={annual ? "vip-annual" : "vip"}
+          data-shipsite-moment="member_page"
+          data-shipsite-offer="vip"
+          data-shipsite-variant="default"
         >
           <p className="tier-tag">{t.recommendTag}</p>
           <h3 className="tier-name">{t.planVip}</h3>
