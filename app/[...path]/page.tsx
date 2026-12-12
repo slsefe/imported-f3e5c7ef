@@ -14,12 +14,32 @@ export async function generateStaticParams() {
     .map((r) => ({ path: r.path.split("/").filter(Boolean) }));
   const locales = (siteConfig.locales ?? []).flatMap((locale) =>
     locale.routes.map((r) => ({ path: localePublicPath(locale.code, r.path).split("/").filter(Boolean) })));
-  return [...primary, ...locales];
+  // /ladder/ (the question-order guide's public URL) must always have an
+  // exported file. When the route table already emits /ladder/ the dedupe
+  // keeps this from doubling the param; when it still carries the page under
+  // its earlier path, this is what puts /ladder/ into the build output.
+  const params = [...primary, ...locales];
+  if (!params.some((p) => p.path.length === 1 && p.path[0] === "ladder")) {
+    params.push({ path: ["ladder"] });
+  }
+  return params;
+}
+
+// /ladder/ is the question-order guide's public URL. The route table may carry
+// the page under /ladder/ itself or under its earlier Chinese path, so a
+// /ladder/ request falls back to that route and renders it AS /ladder/: the
+// canonical URL, metadata and the native-page lookup all stay /ladder/.
+function resolvePagePath(pathname: string) {
+  const resolved = resolveRoute(pathname);
+  if (resolved || (pathname !== "/ladder" && pathname !== "/ladder/")) return resolved;
+  const aliased = resolveRoute("/刷题顺序/");
+  if (!aliased) return resolved;
+  return { ...aliased, route: { ...aliased.route, path: "/ladder/" } };
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { path } = await params;
-  const resolved = resolveRoute("/" + (path?.join("/") ?? ""));
+  const resolved = resolvePagePath("/" + (path?.join("/") ?? ""));
   const route = resolved?.route;
   const content = route ? await loadPageContent(route.contentKey, route) : null;
   return {
@@ -37,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function CatchAllPage({ params }: { params: Promise<Params> }) {
   const { path } = await params;
-  const resolved = resolveRoute("/" + (path?.join("/") ?? ""));
+  const resolved = resolvePagePath("/" + (path?.join("/") ?? ""));
   if (!resolved) return notFound();
   const content = await loadPageContent(resolved.route.contentKey, resolved.route);
   return <PageRenderer route={resolved.route} content={content} config={siteConfig} locale={resolved.locale ?? undefined} />;

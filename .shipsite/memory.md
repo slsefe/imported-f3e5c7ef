@@ -23,6 +23,7 @@ _(none yet)_
 - 2026-11-29 · 刷题呀定位：IT 云计算等证书考试刷题站，首期做 AWS SAA 题库；按考试分题库，题型分单选/多选，站点支持多语言；管理员在后台导入题库；用户可刷题、看解析、标记错题、收藏题目、查看刷题进度。 — why: 站长 2026-11-29 提出的重新设计要求，是产品范围的基准，规划、设计、构建与质检都要按它执行。 (from dijiang:turn_51f4e097aef4456981be)
 
 ## Open issues
+- 2026-12-11 · B1（线上统计无 export 事件）代码本已正确：SaaPracticeTool handleExport 的 track("export") 与会员导出都上报 /api/_site/events，浏览器点击流在 preview D1 shipsite_events 落齐 page_view/task_start/task_complete/tool_job/export；线上 ver_284cb796-912 无导出记录只是该版本早 — why: run_82fcc279-56d 修复轮用 dev Worker Playwright 全流程 + D1 行证明导出事件已记录；QA 质检窗口落在旧版本上。 (from run_82fcc279-56d)
 - 2026-12-06 · 练习页的「切换控件」曾被实现为 <select> 里的裸 <option>，点击 option 不更新选中状态也不联动抽题范围，导致 QA toggle-4..8 连续 6 轮报「点击后状态为 null」；正确形态是真正可点击、绑定状态源的切换控件（按钮芯片/checkbox/radio），点击即时反映选中样式并刷新题源。 — why: run_1512f1b5-efc-infra-qa 第 6 轮复现；real-path 输出显示控件全部是 option 元素。不要再用「给 option 加 handler」的方式修。 (from run_1512f1b5-efc-infra-qa)
 - 2026-12-06 · QA keeps finding: real-use-control:saa-practice:toggle-4: clicking it left it null (the page answered 0 s after the change), in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 6×] (from run_1512f1b5-efc-infra-qa)
 - 2026-12-06 · QA keeps finding: real-use-download:saa-practice:pdf: "导出 PDF 报告": it could not be pressed: locator.click: Timeout 10000ms exceeded., in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_8e9ff092-d46-infra-qa)

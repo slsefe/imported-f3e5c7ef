@@ -212,6 +212,45 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/刷题顺序/",
+      "contentKey": "guide-question-order",
+      "title": "AWS SAA 刷题顺序：从章节到错题的最优次序 - 刷题呀",
+      "description": "备考 AWS SAA-C03 不知先刷哪个域、按什么顺序刷？这份刷题顺序指南给出从章节顺序过库、按章节补弱、随机混刷到错题复刷的完整次序，页内选好模式就地开刷。",
+      "index": true,
+      "canonical": "/刷题顺序/",
+      "navLabel": "刷题顺序",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/秋招刷题/",
+      "contentKey": "guide-autumn-calendar",
+      "title": "秋招刷题日历：按考试日期倒排 - 刷题呀",
+      "description": "把 AWS 认证刷题按考试日期倒排进秋招投递节奏：一张从考前 10 周到考前的可执行日历，每段时间对应明确的抽题模式与每日题量，页内填考试日期即可就地生成冲刺计划。",
+      "index": true,
+      "canonical": "/秋招刷题/",
+      "navLabel": "秋招刷题",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/面试题单/",
+      "contentKey": "guide-interview-sets",
+      "title": "面试题单：挑一张题单，按单刷完 - 刷题呀",
+      "description": "刷题呀的面试题单方法：题单即抽题配置，挑好模式与范围，在页内刷题卡当场开刷 AWS SAA-C03，刷完用错题本收尾。免登录免费可用。",
+      "index": true,
+      "canonical": "/面试题单/",
+      "navLabel": "面试题单",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
     }
   ],
   "nav": [
@@ -1724,6 +1763,23 @@
         {
           "label": "价格",
           "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "备考指南",
+      "links": [
+        {
+          "label": "AWS SAA 刷题顺序",
+          "href": "/刷题顺序/"
+        },
+        {
+          "label": "秋招刷题日历",
+          "href": "/秋招刷题/"
+        },
+        {
+          "label": "面试题单",
+          "href": "/面试题单/"
         }
       ]
     },
