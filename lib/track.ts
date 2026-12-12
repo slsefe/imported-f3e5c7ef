@@ -12,6 +12,12 @@ type EventProps = Record<string, string | number | boolean>;
 declare global {
   interface Window {
     __shipsiteEvents?: { name: string; path: string; at: string }[];
+    // selling-funnel.v1 的页面内状态（lib/shipsite-funnel.js installShipsiteFunnel 写入）：
+    // paywall_shown / cta_click 的站内记录，memberExport 的付费墙报表从这里读取。
+    __shipsiteFunnel?: {
+      version: string;
+      events: { name: string; props: Record<string, unknown>; at: string }[];
+    } | null;
   }
 }
 
