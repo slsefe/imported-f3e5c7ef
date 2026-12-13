@@ -100,6 +100,57 @@ export function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
 }
 
+// Search indexing is decided by the bytes a page serves, and those bytes are
+// a static compile: the robots meta and every absolute URL (canonical,
+// og:url, JSON-LD @id) were baked when `next build` ran, and the compile's
+// environment markers can disagree with the deployment serving them — this
+// production Worker served pages that forbade indexing and pointed canonical
+// at a preview origin, which is what kept Google from indexing the site at
+// all. The deployment's own marker (env.SHIPSITE_ENVIRONMENT, the same var
+// the CSP branch below reads) therefore overrides the body at serve time.
+// lib/site-config.ts decides the same question at build time; this net only
+// rewrites a body the compile mis-marked, so a correctly built page passes
+// through byte-identical — including its inline-script bytes, which
+// generate-csp-manifest.mjs hashed for an enforced script-src.
+const PRODUCTION_SITE_ORIGIN = "https://shipsite-site-prj-ce10d7b8d8fdcf37b73635bb-imp.baiyslsefe.workers.dev";
+// The origins earlier compiles baked into absolute URLs: the contract domain
+// (lib/site-config.json "domain") and the wrangler NEXT_PUBLIC_SITE_URL
+// preview host (wrangler.toml [vars]). Keep in step with those two.
+const BAKED_PREVIEW_ORIGINS = [
+  "https://imported-f3e5c7ef.shipsite-preview.dev",
+  "https://prj-ce10d7b8d8fdcf37b73635bb-imp.shipsite-preview.dev",
+];
+
+// The preview origin a preview deployment publishes: wrangler's
+// NEXT_PUBLIC_SITE_URL, or null when unset or unparsable.
+function previewOriginFromEnv(env) {
+  try {
+    return new URL(String(env.NEXT_PUBLIC_SITE_URL ?? "")).origin;
+  } catch {
+    return null;
+  }
+}
+
+// Production: every 200 page indexable and every absolute URL on the
+// production origin. Preview: every page noindex whatever the compile
+// believed, and the production origin pointed back at the preview one (a
+// preview can share the production compile's dist). The meta regexes cover
+// both attribute orders; split/join avoids $-pattern surprises in URL text.
+export function indexingFixFor(body, preview, previewOrigin) {
+  if (preview) {
+    let next = body
+      .replace(/(<meta[^>]*\bname=["']robots["'][^>]*\bcontent=["'])index[^"']*(["'])/gi, "$1noindex, nofollow$2")
+      .replace(/(<meta[^>]*\bcontent=["'])index[^"']*(["'][^>]*\bname=["']robots["'])/gi, "$1noindex, nofollow$2");
+    if (previewOrigin) next = next.split(PRODUCTION_SITE_ORIGIN).join(previewOrigin);
+    return next;
+  }
+  let next = body
+    .replace(/(<meta[^>]*\bname=["']robots["'][^>]*\bcontent=["'])noindex[^"']*(["'])/gi, "$1index, follow$2")
+    .replace(/(<meta[^>]*\bcontent=["'])noindex[^"']*(["'][^>]*\bname=["']robots["'])/gi, "$1index, follow$2");
+  for (const origin of BAKED_PREVIEW_ORIGINS) next = next.split(origin).join(PRODUCTION_SITE_ORIGIN);
+  return next;
+}
+
 // - Next's hashed build output (/_next/static/), and the platform files
 //   emit-static-assets.mjs names by their hash (/__shipsite/static/), never
 //   change under their name, yet they were served max-age=0, so every page
@@ -165,6 +216,25 @@ export default {
       }
     }
     const status = permanentRedirectStatus(response.status);
+    // Enforce this deployment's own environment marker over what the compile
+    // baked (indexingFixFor above): a production Worker never serves the
+    // baked noindex, and a preview Worker never serves an indexable page.
+    // Only 200 responses of real markup — the 404 page's noindex is correct
+    // as baked. When nothing changes, the original stream is returned
+    // untouched, so a correctly built page keeps its exact compile bytes and
+    // any enforced script-src hashes over it stay valid.
+    const servedType = (headers.get("Content-Type") ?? "").toLowerCase();
+    const isMarkup = servedType.includes("text/html") || /(?:application|text)\/xml/.test(servedType);
+    if (response.status === 200 && isMarkup) {
+      const baked = await response.text();
+      const fixed = indexingFixFor(baked, preview, previewOriginFromEnv(env));
+      if (fixed !== baked) {
+        // The rewritten body is not the body the assets layer hashed.
+        headers.delete("ETag");
+        headers.set("Content-Length", String(new TextEncoder().encode(fixed).byteLength));
+        return new Response(fixed, { status, statusText: response.statusText, headers });
+      }
+    }
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };

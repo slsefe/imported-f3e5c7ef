@@ -142,6 +142,11 @@ export type SiteConfig = {
   description: string;
   brandName: string;
   domain: string;
+  /** The production deployment's own host when the contract domain is still
+   *  a preview subdomain (this site: the release Worker's workers.dev URL).
+   *  Production compiles publish it as the canonical/og:url/JSON-LD/robots
+   *  origin; preview compiles ignore it and keep the preview domain. */
+  productionDomain?: string;
   language: string;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */
@@ -229,7 +234,33 @@ export function findRoute(path: string): Route | undefined {
   return siteConfig.routes.find((route) => normalizeRoutePath(route.path) === target);
 }
 
+/** Whether this compile renders a preview deployment and must never look
+ *  indexable. The judgment reads the environment markers the workflow and the
+ *  Worker carry, in this order: SHIPSITE_ENVIRONMENT (the wrangler var
+ *  worker.mjs also serves under: "production" on the release Worker,
+ *  "preview" on preview deployments), its NEXT_PUBLIC_ spelling, then the
+ *  legacy NEXT_PUBLIC_BUILD_ENV build flag. A compile with no marker at all
+ *  is a production compile — this release pipeline sets none, and the old
+ *  default (everything unmarked is preview) is what noindexed the whole
+ *  production site. The domain decides nothing: every host this site has
+ *  held (the contract preview subdomain, the workers.dev URL) is a
+ *  preview-looking subdomain, so no hostname keyword can tell them apart. */
+export function isPreviewDeployment(): boolean {
+  const marker = (value: string | undefined): string | undefined => value?.trim().toLowerCase() || undefined;
+  const environment = marker(process.env.SHIPSITE_ENVIRONMENT) ?? marker(process.env.NEXT_PUBLIC_SHIPSITE_ENVIRONMENT) ?? marker(process.env.NEXT_PUBLIC_BUILD_ENV);
+  return environment !== undefined && environment !== "production";
+}
+
 export function siteOrigin(): string {
+  // The production compile publishes the production deployment's own domain
+  // (productionDomain in lib/site-config.json): canonical, og:url, JSON-LD,
+  // hreflang and robots.txt must all name the URL that is actually served.
+  // This wins over a NEXT_PUBLIC_SITE_URL override, which this site's
+  // wrangler vars still point at the preview host; preview compiles keep the
+  // override-then-contract-domain resolution they always had.
+  if (!isPreviewDeployment() && siteConfig.productionDomain?.trim()) {
+    return `https://${siteConfig.productionDomain.trim()}`;
+  }
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured) {
     try {
@@ -239,13 +270,6 @@ export function siteOrigin(): string {
     }
   }
   return `https://${siteConfig.domain}`;
-}
-
-/** Preview workers.dev builds must never look indexable. Production is the
- *  workflow's explicit NEXT_PUBLIC_BUILD_ENV=production compile, not a
- *  contract-domain heuristic. */
-export function isPreviewDeployment(): boolean {
-  return process.env.NEXT_PUBLIC_BUILD_ENV !== "production";
 }
 
 export function absoluteSiteUrl(path: string): string {
