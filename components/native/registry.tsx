@@ -14,6 +14,7 @@ import TermsPage from "./TermsPage";
 import GuideQuestionOrderPage from "./GuideQuestionOrderPage";
 import GuideAutumnCalendarPage from "./GuideAutumnCalendarPage";
 import GuideInterviewSetsPage from "./GuideInterviewSetsPage";
+import GuideCompanyInterviewPage from "./GuideCompanyInterviewPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -40,5 +41,9 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/刷题顺序/": GuideQuestionOrderPage,
   "/秋招刷题/": GuideAutumnCalendarPage,
   "/面试题单/": GuideInterviewSetsPage,
+  // /guide/company-interview/ is the company-interview guide's public URL;
+  // the catch-all exports and renders it even before the route table
+  // carries the page (see app/[...path]/page.tsx).
+  "/guide/company-interview/": GuideCompanyInterviewPage,
 };
 
