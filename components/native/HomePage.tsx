@@ -13,6 +13,13 @@ import SaaPracticeTool from "./SaaPracticeTool";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
+// The company-interview guide's line in the homepage's guide-links section:
+// one crawlable internal link to /guide/company-interview/, written in the
+// same voice as the three guide links the page content itself carries (the
+// content file is not this task's to edit, so the words live here).
+const COMPANY_INTERVIEW_GUIDE_LINE =
+  "准备公司面试的同学，还有一篇[公司面试指南](/guide/company-interview/)，开刷前可以先读一遍。";
+
 export default function HomePage({ route, content, config }: Props) {
   const t = uiStringsFor(config.language ?? "zh");
   // The bank's own composition beside the four steps: a real anchor for
@@ -47,7 +54,15 @@ export default function HomePage({ route, content, config }: Props) {
           </div>
           {content.heroText ? <p className="lead home-intro">{renderInline(content.heroText)}</p> : null}
           {content.sections.map((section) =>
-            section.id === "faq" && content.faq && content.faq.length > 0 ? (
+            section.id === "guides" ? (
+              <section key={section.id} className="section" id={section.id} aria-labelledby={`sec-${section.id}-title`}>
+                <h2 id={`sec-${section.id}-title`}>{section.title}</h2>
+                {section.body ? <p className="section-body">{renderInline(section.body)}</p> : null}
+                {/* The company-interview guide's crawlable homepage link,
+                    worded and styled like the guide links the content carries. */}
+                <p className="section-body">{renderInline(COMPANY_INTERVIEW_GUIDE_LINE)}</p>
+              </section>
+            ) : section.id === "faq" && content.faq && content.faq.length > 0 ? (
               <section key={section.id} className="section" id={section.id} aria-labelledby={`sec-${section.id}-title`}>
                 <h2 id={`sec-${section.id}-title`}>{section.title}</h2>
                 {section.body ? <p className="section-body">{renderInline(section.body)}</p> : null}

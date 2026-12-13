@@ -35,5 +35,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
           changeFrequency: "monthly" as const,
           priority: 0.7,
         }));
-  return [...primary, ...ladderAlias, ...locales];
+  // /guide/company-interview/ is the company-interview guide's public
+  // canonical address, appended the same way /ladder/ is: while the route
+  // table doesn't list it yet this keeps the guide in the exported
+  // sitemap.xml under absoluteSiteUrl's origin (the production domain on a
+  // production compile); once the route is registered the primary entries
+  // carry it — its own index and lastModified deciding — and this adds
+  // nothing.
+  const hasCompanyInterview = siteConfig.routes.some((route) => normalizeRoutePath(route.path) === "/guide/company-interview");
+  const companyInterviewAlias: MetadataRoute.Sitemap = hasCompanyInterview
+    ? []
+    : [
+        {
+          url: absoluteSiteUrl("/guide/company-interview/"),
+          changeFrequency: "monthly",
+          priority: 0.7,
+        },
+      ];
+  return [...primary, ...ladderAlias, ...companyInterviewAlias, ...locales];
 }
