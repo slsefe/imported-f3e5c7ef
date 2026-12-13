@@ -3,6 +3,7 @@
   "description": "免费免登录刷 AWS SAA-C03 题库：单选多选逐题作答、中文解析、错题自动标记、收藏与刷题进度保存在本地浏览器，学习记录随时导出。",
   "brandName": "刷题呀",
   "domain": "imported-f3e5c7ef.shipsite-preview.dev",
+  "productionDomain": "shipsite-site-prj-ce10d7b8d8fdcf37b73635bb-imp.baiyslsefe.workers.dev",
   "language": "zh",
   "locales": [],
   "routes": [
