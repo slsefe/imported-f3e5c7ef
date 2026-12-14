@@ -489,4 +489,33 @@ main p a,main li a,main dd a,main td a,main dt a,main figcaption a{text-decorati
    (hero card → controls → start/export → 更多选项 → stats) stays under 900px */
 .more-options{margin-top:var(--space-2)}
 .more-options summary{padding:4px 0}
+
+/* ---------- practice page drill: answer buttons + the two ledgers ---------- */
+/* answer choices get their own class: ".opt" above is the radio-chip group,
+   while a choice needs its pressed / correct / wrong states drawn */
+.saa-options{display:grid;gap:10px;margin:0 0 var(--space-4)}
+.saa-opt{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  background:var(--surface-2);border:1px solid var(--edge);border-radius:10px;
+  padding:12px 14px;cursor:pointer;color:var(--text);font-family:inherit;
+  font-size:15px;line-height:1.6;
+  transition:border-color 120ms ease,background 120ms ease;
+}
+.saa-opt:hover:not(:disabled){border-color:var(--accent)}
+.saa-opt:disabled{cursor:default}
+.saa-opt-key{
+  width:26px;height:26px;flex:none;margin-top:2px;border-radius:7px;
+  border:1px solid var(--edge-strong);background:var(--surface);
+  display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--text-dim);
+}
+.saa-opt.is-picked{border-color:var(--accent);background:var(--accent-soft)}
+.saa-opt.is-picked .saa-opt-key{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.saa-opt.is-correct{border-color:var(--correct);background:rgba(70,192,138,.1)}
+.saa-opt.is-correct .saa-opt-key{background:var(--correct);border-color:var(--correct);color:var(--correct-ink)}
+.saa-opt.is-wrong{border-color:var(--wrong);background:rgba(229,105,94,.1)}
+.saa-opt.is-wrong .saa-opt-key{background:var(--wrong);border-color:var(--wrong);color:var(--wrong-ink)}
+/* verdict → the two ledgers 错题本 / 连续打卡, then back into 错题复刷 */
+.saa-result-links{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin-top:var(--space-3)}
+.saa-streak-line{margin:0;font-size:14px;color:var(--text-dim);line-height:1.7}
+.saa-streak-num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
 `;

@@ -1,7 +1,7 @@
 {
   "exam": "saa-c03",
   "examLabel": "AWS Certified Solutions Architect – Associate (SAA-C03)",
-  "version": "2026-11-29.1",
+  "version": "2026-12-14.1",
   "domains": [
     { "id": "d1", "label": "域1：设计安全架构", "short": "安全架构", "weight": 30 },
     { "id": "d2", "label": "域2：设计弹性架构", "short": "弹性架构", "weight": 26 },
@@ -492,6 +492,26 @@
       "explanationEn": "Aurora is MySQL-compatible with a self-healing multi-replica storage layer, scalable Aurora Replicas for reads, failover typically under 30 seconds, and throughput well above standard MySQL — built for high-concurrency OLTP with SQL and HA. A single instance offers neither read scaling nor fast failover; DynamoDB is not SQL; Redshift is an OLAP warehouse, wrong for transactions.",
       "docUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
       "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "saa-0209",
+      "domain": "d3",
+      "type": "single",
+      "selectCount": 1,
+      "difficulty": "中等",
+      "stemZh": "一家游戏公司要在全球为玩家提供基于 UDP 的实时对战服务：连接必须从离玩家最近的 AWS 边缘节点进入，客户端要能配置一组固定的入站 IP 地址，并且某个区域发生故障时能在几十秒内自动切到健康区域。应选择哪种服务？",
+      "stemEn": "A gaming company serves real-time UDP match traffic to players worldwide. Connections must enter at the AWS edge location nearest each player, clients must be able to allow-list a fixed set of inbound IP addresses, and traffic must move to a healthy Region within about a minute when a Region fails. Which service should be used?",
+      "options": [
+        { "key": "A", "textZh": "Amazon CloudFront 分发", "textEn": "An Amazon CloudFront distribution" },
+        { "key": "B", "textZh": "AWS Global Accelerator", "textEn": "AWS Global Accelerator" },
+        { "key": "C", "textZh": "Route 53 延迟路由策略", "textEn": "Route 53 latency-based routing" },
+        { "key": "D", "textZh": "在单一区域部署 Network Load Balancer 并绑定弹性 IP", "textEn": "A Network Load Balancer with Elastic IPs in one Region" }
+      ],
+      "answerKeys": ["B"],
+      "explanationZh": "Global Accelerator 给应用一组静态的任播 IP：玩家的 UDP 流量在最近的 AWS 边缘节点进入，再沿 AWS 优化的骨干网到达端点所在区域，比公网线路更稳。它对 TCP 与 UDP 都透明转发，并持续对端点做健康检查——某个区域不健康时，流量在数十秒内切到健康区域，而客户端使用的还是同一组 IP，无需改动配置。A 错：CloudFront 是面向 HTTP/HTTPS 的缓存分发，不转发任意 UDP 游戏流量，也不会给客户端一组固定的入站 IP。C 错：延迟路由靠 DNS 解析选区域，客户端与本地解析器的 DNS 缓存会把故障切换拖到 TTL 之后，返回的也是域名解析结果而不是固定的入站 IP 组。D 错：NLB 加弹性 IP 的确提供固定 IP 和 UDP，但它只在单个区域生效，该区域故障时整体不可用，也没有就近接入的全球边缘入口。",
+      "explanationEn": "Global Accelerator gives an application a set of static anycast IP addresses: players' UDP traffic enters at the nearest AWS edge location and travels to the endpoint's Region over AWS's optimized backbone instead of the public internet. It forwards TCP and UDP transparently and health-checks endpoints continuously — when a Region turns unhealthy, traffic moves to a healthy one within about a minute while clients keep using the same IPs, with no configuration change. A is wrong: CloudFront is an HTTP/HTTPS cache and does not forward arbitrary UDP game traffic, nor does it hand clients a fixed set of inbound IPs. C is wrong: latency-based routing picks a Region through DNS, so client and resolver caches delay failover until TTLs expire, and it answers with name resolution rather than a fixed inbound IP set. D is wrong: an NLB with Elastic IPs does provide static IPs and UDP, but it lives in one Region — that Region's failure takes the service down and there is no global edge entry point.",
+      "docUrl": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "saa-0301",

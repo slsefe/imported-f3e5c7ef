@@ -47,6 +47,18 @@ export function questionById(id: string): PracticeQuestion | undefined {
   return bank.questions.find((q) => q.id === id);
 }
 
+/** The SAA-C03 原题 the /practice/aws-saa worked example walks through, from
+ * 选错 to 判错. The page reads it from the bank, never from a second copy. */
+export const WORKED_EXAMPLE_ID = "saa-0209";
+
+/** The option the worked example "picks": A (CloudFront) — the tempting but
+ * wrong answer for a UDP workload that needs static inbound IPs. */
+export const WORKED_EXAMPLE_PICKED: number[] = [0];
+
+export function workedExampleQuestion(): PracticeQuestion | undefined {
+  return questionById(WORKED_EXAMPLE_ID);
+}
+
 // ---------------------------------------------------------------------------
 // The visitor's record: everything lives in this browser's localStorage.
 
@@ -123,6 +135,67 @@ function touchStreak(streak: PracticeRecord["streak"]): PracticeRecord["streak"]
   const yesterday = localDateString(new Date(Date.now() - 86_400_000));
   const count = streak.last === yesterday ? streak.count + 1 : 1;
   return { last: today, count: Math.max(count, 1) };
+}
+
+// ---------------------------------------------------------------------------
+// One submission: the judgment, both explanation languages, and what the answer
+// did to the record. The drill's 提交 and the page's worked example both go
+// through here, so a visitor sees the same result card whether they answered
+// the question themselves or read the worked example.
+
+export type SubmitResult = {
+  questionId: string;
+  domain: string; // SAA-C03 的域：d1 | d2 | d3 | d4
+  judgment: "correct" | "incorrect";
+  correct: boolean;
+  pickedKeys: string[]; // 选中的选项字母，按点选顺序
+  answerKeys: string[]; // 正确选项字母
+  correctIdx: number[];
+  explanationZh: string; // 中文解析：正确项为何对、每个干扰项为何错
+  explanationEn: string; // 同一份解析的英文原文
+  wrongBookUpdated: boolean; // true = 这次作答把题目新收进了错题本
+  streak: PracticeRecord["streak"]; // 连续打卡；本库只有 SAA-C03，所以这就是 SAA 的连续天数
+  record: PracticeRecord;
+};
+
+/** 判一道题：返回对错与中英文解析；答错时题目进入错题本，并对 SAA 的连续打卡
+ * 推进一天（同一本地日期内重复作答只算一天）。 */
+export function submitAnswer(
+  record: PracticeRecord,
+  question: PracticeQuestion,
+  picked: number[],
+): SubmitResult {
+  const alreadyInWrongBook = record.wrong.includes(question.id);
+  const { record: next, correct } = applyAnswer(record, question, picked);
+  const { correctIdx } = grade(question, picked);
+  return {
+    questionId: question.id,
+    domain: question.domain,
+    judgment: correct ? "correct" : "incorrect",
+    correct,
+    pickedKeys: picked.map((i) => question.options[i]?.key ?? "?"),
+    answerKeys: [...question.answerKeys],
+    correctIdx,
+    explanationZh: question.explanationZh,
+    explanationEn: question.explanationEn,
+    wrongBookUpdated: !correct && !alreadyInWrongBook,
+    streak: next.streak,
+    record: next,
+  };
+}
+
+/** submitAnswer + 落盘 + 通知进度胶囊：提交按钮调这一个。 */
+export function submitAndSave(
+  record: PracticeRecord,
+  question: PracticeQuestion,
+  picked: number[],
+): SubmitResult {
+  const result = submitAnswer(record, question, picked);
+  saveRecord(result.record);
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("shuatiya:progress"));
+  }
+  return result;
 }
 
 // ---------------------------------------------------------------------------

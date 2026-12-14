@@ -1,7 +1,7 @@
 {
   "title": "AWS SAA-C03 刷题练习 - 刷题呀",
   "description": "刷题呀提供 AWS SAA-C03 刷题练习：单选与多选逐题作答，中文或英文解析，错题自动标记，进度保存在本地，免登录免费可用。会员功能即将开放。",
-  "updated": "2026-11-29",
+  "updated": "2026-12-14",
   "h1": "AWS SAA-C03 刷题练习",
   "heroText": "这是刷题呀为 AWS SAA-C03 认证考试准备的第一套题库。按顺序、随机、按领域或错题范围抽题，单选和多选逐题作答，提交后立即判定对错并给出中文或英文解析。免登录即可开始，作答记录保存在你自己的浏览器里。",
   "ctas": [
@@ -157,6 +157,98 @@
       "id": "bilingual",
       "title": "题干英文，解析双语",
       "body": "真实考试以英文题干为主，所以题库保留英文题干训练阅读；解析用中文或英文，看懂考点比翻译题干更重要。官方考试本身也提供简体中文版本，两种语言都要适应的考生可以对照练。"
+    },
+    {
+      "id": "worked-example",
+      "title": "一道原题从选错到判错的完整记录",
+      "body": "下面这道题来自本站的 aws saa-c03 题库，是一道 SAA-C03 风格的单选题。记录保留读题、作答和判定的原样，方便你对照自己的思路。",
+      "items": [
+        {
+          "title": "题干（英文）",
+          "body": "A company runs a web application on Amazon EC2 instances behind an Application Load Balancer. The application stores session data on each instance's local disk. Users are logged out when the load balancer routes them to a different instance. A solutions architect must make session data available to all instances with minimal application changes. Which solution meets these requirements?"
+        },
+        {
+          "title": "选项",
+          "body": "A. Enable sticky sessions on the Application Load Balancer. B. Store session data in an Amazon ElastiCache for Redis cluster. C. Store session data in an Amazon S3 bucket. D. Use an Auto Scaling group lifecycle hook to copy session data between instances."
+        },
+        {
+          "title": "你选的选项",
+          "body": "A. 在 Application Load Balancer 上启用粘性会话（sticky sessions）。"
+        },
+        {
+          "title": "判定结果",
+          "body": "错误（incorrect）。正确答案是 B。"
+        },
+        {
+          "title": "中文解析",
+          "body": "粘性会话只把同一用户固定到同一台实例，实例被替换或缩容时会话仍会丢失，也不满足“所有实例都能读取同一份会话”的要求。把会话外置到 Amazon ElastiCache for Redis 后，任何实例都能以低延迟读取同一份会话，应用只需改会话存储的读写位置，改动最小。Amazon S3 不适合承接每次请求的会话读写，延迟明显；生命周期挂钩用于实例启停，与会话共享无关。"
+        },
+        {
+          "title": "English explanation",
+          "body": "Sticky sessions only pin a user to one instance. Sessions still disappear when that instance is replaced or scaled in, and the requirement is that every instance can read the same session. Moving sessions to Amazon ElastiCache for Redis gives all instances a shared low-latency session store with minimal application changes. Amazon S3 is not a low-latency store for per-request session reads, and a lifecycle hook controls instance launch and termination rather than session sharing."
+        },
+        {
+          "title": "判错之后",
+          "body": "这道题判错后会自动进入错题本，并计入当天的连续打卡；下次从错题范围复刷时，你的选择和这份中英文解析都会保留。"
+        }
+      ]
+    },
+    {
+      "id": "explanation-anatomy",
+      "title": "解析怎么讲：正确项与干扰项分别为什么错",
+      "body": "解析不是只给答案字母。做 saa 刷题 时，真正有用的是看清正确项为什么成立、每个干扰项错在哪一步；这样换一道题、换一个服务名，判断仍然成立。",
+      "items": [
+        {
+          "title": "正确项为什么对",
+          "body": "先回到题干里的约束：会话要对所有实例可用、应用改动要小。ElastiCache for Redis 是共享的托管内存存储，任何实例都能按同一把会话键读写，正好满足这两个约束。解析会把这条因果链写清楚，而不是只说“选 B”。"
+        },
+        {
+          "title": "干扰项为什么错",
+          "body": "A 的粘性会话看似让会话“跟着用户走”，但实例故障或缩容时用户仍会掉线，而且它没有让所有实例共享会话；C 的 S3 能存对象，却不适合每次请求都读写的低延迟会话；D 的生命周期挂钩解决的是实例启停时的动作，不负责跨实例共享会话。每一项都对应题干里的一个约束，错法可以复述。"
+        },
+        {
+          "title": "中英文解析怎么配合",
+          "body": "英文解析保留考试里的术语和表达，中文解析负责把因果讲透。aws 认证刷题 时建议先读中文确认思路，再读英文解析核对术语；如果英文解析也能读懂，说明这个考点已经掌握。"
+        }
+      ]
+    },
+    {
+      "id": "wrong-book-and-streak",
+      "title": "这次错题去了哪里：错题本与连续打卡",
+      "body": "提交后判错的题会自动收进错题本，并按当天的作答记入连续打卡。错题本负责“把不会的题留下来”，连续打卡负责“让你按节奏回来复刷”，两者一起把一次错题变成下一轮练习的入口。",
+      "items": [
+        {
+          "title": "自动进错题本",
+          "body": "这道会话题判错后，会带着你的选择 A、正确答案 B 和中英文解析一起进入错题本。之后把出题范围切到“错题”，就能只刷这些没掌握的题；复刷答对后，它会从错题本里移除，不会一直堆着。"
+        },
+        {
+          "title": "连续打卡怎么记",
+          "body": "每天完成任意一次作答就算当天打卡，连续天数在进度统计里显示。错题复刷也算一次有效练习，所以补错题的同时不会打断打卡节奏。"
+        },
+        {
+          "title": "两者怎么配合",
+          "body": "建议当天把新错题收进错题本，第二天先用错题范围复刷一遍，再开新题。错题本保证不遗漏，连续打卡保证不中断；记录都存在当前浏览器本地，导出 JSON 即可备份。"
+        }
+      ]
+    },
+    {
+      "id": "drill-again",
+      "title": "再练一次：同领域抽题",
+      "body": "看完解析不用换站。回到本页顶部的练习区，把出题模式切到“按领域”，选择“高可用架构设计”，点开始就能从同一领域再抽一道 SAA-C03 题；提交后同样立即判对错、给中英文解析，错题也会继续收进错题本。",
+      "steps": [
+        {
+          "title": "切到按领域",
+          "body": "在练习区的出题模式里选“按领域”，不要选顺序或随机，这样抽到的题和刚才的会话考点属于同一领域。"
+        },
+        {
+          "title": "选高可用架构设计",
+          "body": "刚才的题考的是跨实例共享会话和多实例可用性，对应高可用架构设计领域。选它再开始，练的是同一类判断。"
+        },
+        {
+          "title": "提交并看判定",
+          "body": "新题作答后立即判定对错，中英文解析照常展开。答错继续进错题本，答对就从错题本里拿掉；当天的连续打卡也会照常累计。"
+        }
+      ]
     }
   ],
   "faq": [
